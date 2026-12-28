@@ -3,835 +3,372 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8dce8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One Year of Us ♡</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
-:root{
-  --pink:#edb4ca;
-  --rose:#c87599;
-  --dark:#81506b;
-  --cream:#fff8f3;
-  --ink:#594151;
-  --lav:#e8def5;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--pink:#f3a8c0;--rose:#a94e72;--cream:#fff4e9;--dark:#201927;--purple:#403047}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'DM Sans',sans-serif;
-  color:var(--ink);
-  background:linear-gradient(140deg,#fff0f5,#eee5f8,#fff5ed);
-}
+body{margin:0;background:#171522;color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh}
 button,input{font:inherit}
-button{
-  border:0;
-  padding:12px 18px;
-  border-radius:17px;
-  background:white;
-  color:var(--ink);
-  font-weight:700;
-  cursor:pointer;
-  box-shadow:0 5px 15px #76506b20;
-  transition:.2s;
-}
-button:hover{transform:translateY(-2px)}
-button:active{transform:scale(.97)}
-.primary{background:linear-gradient(120deg,#e6a1bd,#bd78a0);color:white}
-.soft{background:#fff0f5}
-h1,h2,h3{font-family:'Playfair Display',serif}
-p{line-height:1.65}
-.screen{display:none;min-height:100vh;padding:25px 16px 45px}
-.screen.active{display:block;animation:fade .6s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.center{display:flex;align-items:center;justify-content:center;text-align:center}
-.eyebrow{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700}
-.panel{
-  width:min(100%,800px);
-  margin:15px auto;
-  padding:24px;
-  border-radius:27px;
-  background:#ffffffdf;
-  box-shadow:0 12px 35px #76506b18;
-}
-.muted{color:#967d8b}
-.hidden{display:none!important}
-.topbar{
-  width:min(100%,950px);
-  margin:0 auto 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.coins{background:white;border-radius:25px;padding:10px 15px;font-weight:700}
-
-/* WELCOME */
-#welcome{background:linear-gradient(145deg,#f8dce8,#e8def5 60%,#fff0e8)}
-.welcome-card{
-  width:min(100%,700px);
-  padding:30px 22px;
-  background:#ffffffc9;
-  border-radius:35px;
-  box-shadow:0 20px 60px #81506b22;
-}
-.welcome-art{
-  width:min(100%,390px);
-  max-height:300px;
-  object-fit:contain;
-  border-radius:25px;
-  animation:float 4s ease-in-out infinite;
-}
-.welcome-card h1{font-size:clamp(2.1rem,8vw,3.5rem);color:#995875;margin:17px 0 8px}
-.heart{color:#d77b9f;display:inline-block;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.2)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-
-/* PASSWORD */
-#password{background:linear-gradient(145deg,#f9e0e9,#ece2f8)}
-.password-box{width:min(100%,420px);padding:30px 23px;border-radius:30px;background:#ffffffdf;text-align:center}
-.password-box input{
-  width:100%;padding:14px;border:1px solid #e7bfd0;border-radius:14px;
-  margin:12px 0;text-align:center;outline:none;color:var(--ink)
-}
-.error{color:#bd557a;min-height:22px}
-
-/* FULL BODY CHARACTERS */
-.character{
-  width:150px;
-  height:260px;
-  overflow:visible;
-  filter:drop-shadow(0 5px 5px #60405222);
-}
-.character .body{
-  transform-origin:100px 170px;
-  animation:breathe 2.5s ease-in-out infinite;
-}
-@keyframes breathe{50%{transform:translateY(-3px)}}
-.character .hair{stroke:#30212c;stroke-width:3}
-.character .skin{stroke:#57362f;stroke-width:2}
-.character .clothes{stroke:#69475b;stroke-width:2}
-.character .eye{fill:#30202b}
-.character .shoe{fill:#453441}
-.character .accessory{stroke:#e9b4c8;stroke-width:3;fill:none}
-
-/* BEDROOM */
-#bedroom{background:linear-gradient(#f8e4eb,#f6dfe7 68%,#c69a8e 68%)}
-.room-wrap{width:min(100%,1000px);margin:auto}
-.room-heading{text-align:center}
-.room{
-  position:relative;
-  height:510px;
-  overflow:hidden;
-  border:8px solid #fff8f2;
-  border-radius:25px;
-  background:linear-gradient(#f6e1e8 0 68%,#c79b8e 68%);
-  box-shadow:0 15px 40px #70475c25;
-}
-.wall{
-  position:absolute;inset:0 0 32%;
-  background:
-    radial-gradient(circle,#ffffff88 1px,transparent 2px) 0 0/32px 32px,
-    linear-gradient(90deg,#f3d9e3,#fae9e9,#f3d9e3);
-}
-.floor{
-  position:absolute;bottom:0;height:32%;width:100%;
-  background:repeating-linear-gradient(90deg,#c99e91 0 75px,#bd9084 76px 78px);
-}
-.window{
-  position:absolute;left:7%;top:35px;width:28%;height:190px;
-  border:9px solid #fff7f1;background:linear-gradient(#b9d8e8,#f8dce7);
-  box-shadow:0 5px 10px #87576a20;
-}
-.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#fff7f1}
-.window:after{content:"";position:absolute;top:49%;height:5px;width:100%;background:#fff7f1}
-.curtain{
-  position:absolute;top:-4px;height:210px;width:25px;
-  background:linear-gradient(90deg,#d98fac,#f1c0d0);
-  border-radius:0 0 40% 40%;
-}
-.curtain.l{left:-14px}.curtain.r{right:-14px}
-.bed{
-  position:absolute;right:5%;bottom:18%;width:44%;height:125px;
-  background:#fff9f3;border-radius:20px 20px 8px 8px;
-  box-shadow:0 8px #a87a79;
-}
-.bed:before{
-  content:"";position:absolute;top:-18px;left:-8px;right:-8px;height:28px;
-  background:#b98b85;border-radius:12px;
-}
-.bed:after{
-  content:"";position:absolute;top:15px;left:14px;width:72px;height:42px;
-  background:#e8c1d1;border-radius:12px;box-shadow:88px 0 #e8c1d1;
-}
-.desk{
-  position:absolute;left:5%;bottom:22%;width:34%;height:15px;
-  background:#a87565;border-radius:5px;
-}
-.desk:before,.desk:after{
-  content:"";position:absolute;top:13px;width:9px;height:70px;background:#95675c;
-}
-.desk:before{left:12px}.desk:after{right:12px}
-.rug{
-  position:absolute;left:34%;bottom:5%;width:38%;height:45px;
-  background:#e9c6d4;border:5px solid #f8e0e8;border-radius:50%;
-}
-.plant{position:absolute;right:2%;bottom:30%;font-size:40px}
-.wallphoto{
-  position:absolute;right:21%;top:34px;width:95px;height:110px;
-  border:6px solid #fff7ec;background:white;padding:4px;transform:rotate(3deg);z-index:3;
-  cursor:pointer;
-}
-.wallphoto img{width:100%;height:100%;object-fit:cover}
-.room-character{
-  position:absolute;bottom:7%;width:145px;height:255px;z-index:5;
-  animation:characterBob 3s ease-in-out infinite;
-}
-.room-character.a{left:35%}
-.room-character.b{left:55%;animation-delay:.6s}
-@keyframes characterBob{50%{transform:translateY(-6px)}}
-.room-object{
-  position:absolute;z-index:8;background:transparent;box-shadow:none;padding:0;
-  animation:float 3s ease-in-out infinite;
-}
-.teddy-object{left:9%;bottom:8%;font-size:49px}
-.letter-object{left:21%;bottom:25%;font-size:39px}
-.room-hint{text-align:center;color:#906d7e;font-size:.9rem}
-.room-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:15px}
-
-/* MODALS */
-.modal{
-  display:none;position:fixed;inset:0;z-index:50;
-  background:#39233388;align-items:center;justify-content:center;padding:18px;
-}
-.modal.show{display:flex}
-.modal-card{
-  width:min(100%,460px);max-height:85vh;overflow:auto;
-  background:#fffaf7;border-radius:25px;padding:25px;text-align:center;
-}
-.modal-card h2{color:#a35e7e}
-
-/* WALKING */
-#travel{
-  display:none;position:fixed;inset:0;z-index:80;
-  background:linear-gradient(#f8e2eb,#e7d9f4);overflow:hidden;
-}
-#travel.show{display:block}
-.travel-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.travel-door{
-  width:160px;height:280px;border:10px solid #fff5ef;
-  border-radius:80px 80px 0 0;background:linear-gradient(90deg,#d7a0b4,#f1c8d5);
-}
-.walkers{
-  position:absolute;bottom:13%;display:flex;gap:5px;
-  animation:walkAcross 2s ease-in-out forwards;
-}
-.walkers svg{width:115px;height:200px;animation:step .25s infinite alternate}
-.walkers svg:nth-child(2){animation-delay:.12s}
-@keyframes walkAcross{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
-@keyframes step{to{transform:translateY(-6px) rotate(2deg)}}
-
-/* ARCADE */
-#arcade{background:linear-gradient(145deg,#eadcf6,#fce4ec)}
-.arcade-grid{
-  width:min(100%,900px);margin:20px auto;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;
-}
-.game-card{background:#ffffffdf;border-radius:24px;padding:20px;text-align:center}
-.game-card .emoji{font-size:45px}
-
-/* CLAW MACHINE */
-.claw-machine{
-  position:relative;width:min(100%,390px);height:345px;margin:20px auto;
-  border:9px solid #b982a2;border-radius:20px;
-  background:linear-gradient(#d8e9f2,#f9e8f0);overflow:hidden;
-}
-.machine-top{height:34px;background:#c98eac}
-.machine-rail{position:absolute;top:40px;left:8%;right:8%;height:6px;background:#a77a9b}
-.claw{
-  position:absolute;top:45px;left:50%;width:38px;height:45px;
-  transform:translateX(-50%);z-index:5;transition:left .35s,top .65s;
-}
-.claw:before{content:"";position:absolute;left:16px;top:0;height:27px;width:6px;background:#6d617d}
-.claw:after{
-  content:"";position:absolute;left:5px;top:23px;width:27px;height:18px;
-  border-left:5px solid #6d617d;border-right:5px solid #6d617d;
-  border-bottom:5px solid #6d617d;border-radius:0 0 15px 15px;
-}
-.prize-area{
-  position:absolute;bottom:20px;left:5%;right:5%;height:105px;
-  display:flex;align-items:flex-end;justify-content:space-around;
-  border-bottom:9px solid #bd8ba6;
-}
-.prize{font-size:38px;transition:.7s}
-.prize.grabbed{transform:translateY(-170px) scale(.6);opacity:.1}
-.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-
-/* QUIZ */
-.answer-list{display:grid;gap:10px;margin-top:15px}
-.answer-list button{background:#fff0f5}
-.quiz-question{font-weight:700;font-size:1.2rem;margin:18px 0}
-
-/* MEMORY */
-.memory-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:8px;width:min(100%,430px);margin:20px auto;
-}
-.memory-card{
-  aspect-ratio:1;padding:0;font-size:clamp(1.4rem,6vw,2.2rem);
-  background:#f6dce8;border:2px solid white;border-radius:14px;
-}
-.memory-card.open,.memory-card.matched{background:white}
-
-/* GALLERY */
-.gallery{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:20px;
-}
-.gallery-card{background:white;padding:12px;border-radius:20px}
-.gallery-card img{width:100%;height:230px;object-fit:cover;border-radius:14px}
-.gallery-card p{font-size:.9rem;margin:12px 4px}
-
-/* AWARD */
-#award{background:radial-gradient(circle at top,#fff,#f8dce9 65%,#e9dafa)}
-.award-card{
-  width:min(100%,650px);margin:auto;padding:28px 20px;
-  border:5px double #d6a1b8;border-radius:30px;
-  background:#fffaf4e8;text-align:center;box-shadow:0 15px 50px #80536c24;
-}
-.award-photo{
-  width:230px;height:230px;max-width:75%;object-fit:cover;
-  border-radius:50%;border:7px solid #f0c5d6;
-}
-.award-card h1{font-size:clamp(2.1rem,7vw,3.4rem);color:#a45479}
-.dancers{display:flex;justify-content:center;gap:12px}
-.dancers svg{width:130px;height:220px;animation:dance .5s infinite alternate}
-.dancers svg:nth-child(2){animation-delay:.25s}
-@keyframes dance{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-9px)}}
-.confetti{
-  position:fixed;top:-15px;z-index:100;pointer-events:none;
-  animation:fall 3.5s linear forwards;
-}
-@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
-footer{text-align:center;color:#a07f91;font-size:.8rem;padding:25px}
-
-@media(max-width:520px){
-  .room{height:440px}
-  .room-character{width:110px;height:205px}
-  .room-character.a{left:34%}
-  .room-character.b{left:55%}
-  .bed{width:46%;right:3%}
-  .window{height:150px}
-  .wallphoto{width:72px;height:88px}
-  .panel{padding:19px 15px}
-}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh;padding:28px 16px 45px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:flex}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(38px,9vw,66px);line-height:1.08;margin:14px 0}
+h2{font-size:30px;margin:12px 0}
+p{color:#d7c9d4;line-height:1.75;font-size:14px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}
+button{background:var(--rose);color:white;border:1px solid #d77d9e;border-radius:30px;padding:12px 20px;margin:6px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{background:#292333;color:white;border:1px solid #8a6178;border-radius:12px;padding:13px;width:min(290px,90%);text-align:center;margin:10px}
+.panel{background:#292333ed;border:1px solid #73516a;border-radius:20px;padding:22px;width:min(560px,100%);box-shadow:0 15px 50px #0005}
+.small{font-size:10px;letter-spacing:2px;color:var(--pink)}
+.footer{font-size:10px;color:#a99aaa;margin-top:28px;letter-spacing:2px}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5b7d0 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,35px 50px;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{to{opacity:.9}}
+.hero{width:min(340px,90%);max-height:320px;object-fit:contain;border-radius:18px;margin:12px auto;filter:drop-shadow(0 12px 20px #0007)}
+.screen-content{width:min(900px,100%);position:relative;z-index:1}
+.room-scene{position:relative;overflow:hidden;width:100%;height:480px;max-height:70vh;min-height:390px;border:5px solid #8e647b;border-radius:20px;background:linear-gradient(#8b718d 0 62%,#b88c83 62%);box-shadow:0 15px 40px #0008}
+.window{position:absolute;left:7%;top:8%;width:29%;height:35%;background:linear-gradient(135deg,#a7c6d7,#f8c6d0);border:9px solid #68475f;border-radius:7px;box-shadow:inset 0 0 0 4px #f3d4d9}
+.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#68475f}
+.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#68475f}
+.curtain{position:absolute;top:5%;height:42%;width:7%;background:repeating-linear-gradient(90deg,#9e5274,#c77e9c 12px,#9e5274 22px);z-index:2}
+.curtain.left{left:3%}.curtain.right{left:34%}
+.bed{position:absolute;right:4%;bottom:15%;width:45%;height:38%;background:#76536c;border-radius:18px 18px 5px 5px;border:5px solid #55394e}
+.bed:before{content:"";position:absolute;left:4%;top:8%;width:92%;height:35%;background:#f3c9d5;border-radius:12px}
+.bed:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:45%;background:repeating-linear-gradient(90deg,#d78fa8 0 30px,#eab5c6 30px 60px)}
+.pillow{position:absolute;right:25%;bottom:37%;width:18%;height:12%;background:#fff0e7;border-radius:12px;z-index:2}
+.rug{position:absolute;bottom:3%;left:23%;width:52%;height:17%;background:#e8b4bd;border-radius:50%;border:4px solid #bd8296}
+.desk{position:absolute;left:5%;bottom:16%;width:28%;height:13%;background:#6d4754;border-radius:5px}
+.desk:before{content:"";position:absolute;top:100%;left:12%;height:45px;width:8px;background:#563746;box-shadow:150px 0 #563746}
+.desk:after{content:"✉️";position:absolute;top:-35px;left:40%;font-size:29px}
+.lamp{position:absolute;left:20%;bottom:30%;font-size:32px}
+.plant{position:absolute;right:5%;bottom:48%;font-size:38px}
+.shelf{position:absolute;left:48%;top:12%;width:20%;height:8px;background:#67475e}
+.shelf:before{content:"📚  🪴";position:absolute;bottom:5px;left:5px;font-size:23px}
+.frame{position:absolute;right:15%;top:6%;width:75px;height:85px;background:#f4d7df;border:6px solid #67475e;border-radius:4px;display:grid;place-items:center;font-size:28px}
+.room-couple{position:absolute;z-index:4;left:35%;bottom:5%;width:30%;max-height:75%;object-fit:contain;filter:drop-shadow(0 8px 5px #40243b)}
+.hotspot{position:absolute;z-index:5;background:#fff0e8;color:#54364a;border:2px solid #d99ab1;border-radius:50%;width:43px;height:43px;padding:0;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 12px #0005}
+.hotspot:hover{transform:scale(1.12)}
+.hotspot.bear{right:3%;bottom:5%}.hotspot.letter{left:12%;bottom:27%}.hotspot.photo{right:17%;top:7%}.hotspot.gift{left:43%;top:15%}
+.room-hint{font-size:11px;color:#f9dbe5;margin:8px}
+.memory{display:none;margin:14px auto;max-width:540px;text-align:left}
+.memory.show{display:block;animation:appear .3s ease}
+.memory img{max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;display:block;margin:12px auto}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.character-gif{width:min(390px,90%);max-height:320px;object-fit:contain;margin:10px auto;display:block}
+.hallway{height:300px;width:min(600px,95%);position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(90deg,#59445f,#b18a9b,#59445f);border:5px solid #a77b91}
+.hallway:before{content:"";position:absolute;left:36%;top:0;width:28%;height:100%;background:linear-gradient(90deg,#9d7d8e,#ead0d0,#9d7d8e);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.walking{position:absolute;z-index:2;bottom:0;left:-45%;width:40%;height:90%;object-fit:contain;animation:walkAcross 4s forwards}
+@keyframes walkAcross{to{left:105%}}
+.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0}
+.machine{background:linear-gradient(135deg,#f4c2d3,#9b6288);border:8px solid #633d61;border-radius:20px;padding:16px;color:#432b43}
+.machine-window{height:190px;background:linear-gradient(#b8d5e1,#e9c4d4);border:6px solid #704d70;border-radius:12px;position:relative;overflow:hidden}
+.prize-toy{position:absolute;bottom:10px;left:42%;font-size:42px;transition:left .3s}
+.claw{position:absolute;top:0;left:46%;width:4px;height:65px;background:#555;transition:all .5s}
+.claw:after{content:"⌄";position:absolute;top:48px;left:-13px;font-size:28px;color:#444}
+.machine-controls{display:flex;justify-content:center;flex-wrap:wrap}
+.score{color:#ffd5e3;font-weight:bold}
+.quiz-question{font-family:'Playfair Display',serif;font-size:24px}
+.answer{display:block;width:100%;margin:8px auto;border-radius:12px;background:#443449}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:420px;margin:18px auto}
+.memory-tile{height:85px;background:#76516f;border:2px solid #d99ab1;border-radius:12px;font-size:29px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.gallery figure{margin:0;background:#302638;border:1px solid #76516f;padding:10px;border-radius:14px}
+.gallery img{width:100%;height:210px;object-fit:contain;border-radius:9px}
+.award-photo{width:min(250px,75%);max-height:300px;object-fit:contain;border:7px solid #f2c6d5;border-radius:16px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;background:#f6a8c5;animation:fall 3s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.dance{animation:dance .8s ease-in-out infinite alternate}
+@keyframes dance{to{transform:translateY(-12px) rotate(3deg)}}
+@media(max-width:520px){.room-scene{height:410px}.room-couple{width:38%;left:32%}.frame{width:55px;height:65px;font-size:20px}.bed{width:48%}.hotspot{width:38px;height:38px}.card-grid{gap:6px}.memory-tile{height:70px}}
 </style>
 </head>
-
 <body>
+<div class="stars"></div>
 
-<section id="welcome" class="screen active center">
-  <div class="welcome-card">
-    <div class="eyebrow">A little world made for you</div>
-    <img class="welcome-art" src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Our anime couple">
-    <h1>Welcome Teddy <span class="heart">❤️‍🩹</span></h1>
-    <p>I made you a cute virtual experience of our love</p>
-    <button class="primary" onclick="go('password')">Enter our little world ♡</button>
+<section id="welcome" class="screen active">
+ <div class="screen-content">
+  <div class="eyebrow">A little world made for two</div>
+  <h1>Welcome Teddy ❤️‍🩹</h1>
+  <p>I made you a cute virtual experience of our love</p>
+  <img class="hero" src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Our anime couple">
+  <div class="panel">
+   <div class="small">✦ YOUR SECRET ENTRANCE ✦</div>
+   <p>The date our story began…</p>
+   <input id="password" type="password" placeholder="Enter the secret date">
+   <br><button onclick="unlock()">Unlock our world ♡</button>
+   <p id="error" style="display:none;color:#ff9bb9">Not quite! Try the date again ❤️</p>
   </div>
+  <div class="footer">MADE WITH LOVE · ONE YEAR OF US</div>
+ </div>
 </section>
 
-<section id="password" class="screen center">
-  <div class="password-box">
-    <div style="font-size:45px">🔐</div>
-    <div class="eyebrow">A little secret</div>
-    <h1>Before you enter...</h1>
-    <p>What is the date our story began?</p>
-    <p class="muted">Hint: The date our story began…</p>
-    <input id="passwordInput" placeholder="Enter the special date">
-    <button class="primary" onclick="checkPassword()">Unlock our world ♡</button>
-    <p class="error" id="passwordError"></p>
-  </div>
+<section id="intro" class="screen">
+ <div class="screen-content">
+  <div class="eyebrow">ACCESS GRANTED ✦</div>
+  <h1>Welcome to our little universe.</h1>
+  <img class="hero" src="9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif" alt="Our full-body anime characters">
+  <p>Every little corner holds a piece of our story.</p>
+  <button onclick="transitionTo('room')">Let's explore →</button>
+ </div>
 </section>
 
-<section id="bedroom" class="screen">
-  <div class="room-wrap">
-    <div class="room-heading">
-      <div class="eyebrow">Room one · Our memories</div>
-      <h1>Welcome to our little room ♡</h1>
-      <p class="muted">Look around. Some things have stories to tell.</p>
-    </div>
-
-    <div class="room">
-      <div class="wall"></div>
-      <div class="window"><div class="curtain l"></div><div class="curtain r"></div></div>
-      <div class="wallphoto" onclick="openMemory('photo')">
-        <img src="1000325912.jpeg" alt="Our photo">
-      </div>
-      <div class="desk"></div>
-      <div class="bed"></div>
-      <div class="rug"></div>
-      <div class="plant">🪴</div>
-
-      <button class="room-object teddy-object" onclick="openMemory('teddy')">🧸</button>
-      <button class="room-object letter-object" onclick="openMemory('letter')">💌</button>
-
-      <div class="room-character a" id="bearRoom"></div>
-      <div class="room-character b" id="teddyRoom"></div>
-    </div>
-
-    <p class="room-hint">Tap the teddy, envelope or framed picture to discover something. ♡</p>
-    <div class="room-actions">
-      <button class="primary" onclick="travelTo('arcade')">Let's visit the arcade →</button>
-    </div>
+<section id="room" class="screen">
+ <div class="screen-content">
+  <div class="eyebrow">LOCATION 001 · OUR BEDROOM</div>
+  <h1>The memory room.</h1>
+  <p>Look around. Some things are waiting to be clicked. ✨</p>
+  <div class="room-scene">
+   <div class="window"></div><div class="curtain left"></div><div class="curtain right"></div>
+   <div class="shelf"></div><div class="frame">♡</div>
+   <div class="desk"></div><div class="lamp">💡</div><div class="plant">🪴</div>
+   <div class="bed"></div><div class="pillow"></div><div class="rug"></div>
+   <img class="room-couple" src="9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif" alt="The two of us">
+   <button class="hotspot bear" onclick="openMemory('bear')" aria-label="Teddy bear">🧸</button>
+   <button class="hotspot letter" onclick="openMemory('letter')" aria-label="Open letter">✉️</button>
+   <button class="hotspot photo" onclick="openMemory('photo')" aria-label="Our photo">🖼️</button>
+   <button class="hotspot gift" onclick="openMemory('gift')" aria-label="Birthday gift">🎁</button>
   </div>
+  <p class="room-hint">Tap the teddy, envelope, framed picture and gift.</p>
+  <div id="memory" class="panel memory">
+   <div class="small" id="memory-label">A LITTLE MEMORY</div>
+   <h2 id="memory-title"></h2>
+   <p id="memory-text"></p>
+   <img id="memory-image" class="hidden" alt="Memory photograph">
+   <button onclick="closeMemory()">Close memory ✕</button>
+  </div>
+  <div class="nav">
+   <button onclick="transitionTo('arcade')">Walk to the arcade →</button>
+   <button onclick="show('gallery')">Memory gallery ♡</button>
+  </div>
+ </div>
+</section>
+
+<section id="hallway" class="screen">
+ <div class="screen-content">
+  <div class="eyebrow">ON OUR WAY</div><h1>Come on, Teddy.</h1>
+  <p>Let's see what's waiting in the next room.</p>
+  <div class="hallway">
+   <img class="walking" src="9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif" alt="The couple walking">
+  </div>
+  <p>♡</p>
+ </div>
 </section>
 
 <section id="arcade" class="screen">
-  <div class="topbar">
-    <button class="soft" onclick="travelTo('bedroom')">← Bedroom</button>
-    <div class="coins">🪙 <span class="coinCount">0</span> coins</div>
-  </div>
-  <div class="panel" style="text-align:center">
-    <div class="eyebrow">Room two · The fun part</div>
-    <h1>Our little arcade 🎮</h1>
-    <p>Play some games, collect coins and enjoy your little surprises.</p>
-  </div>
-
+ <div class="screen-content">
+  <div class="eyebrow">LOCATION 002 · THE ARCADE</div>
+  <h1>Let's play!</h1>
+  <p>Collect points as you discover little pieces of our story.</p>
+  <div class="score">Your points: <span id="score">0</span> ✦</div>
   <div class="arcade-grid">
-    <div class="game-card">
-      <div class="emoji">🧸</div><h2>The Claw Machine</h2>
-      <p>Move the claw and catch a prize with a memory attached.</p>
-      <button class="primary" onclick="openGame('claw')">Play claw machine</button>
+   <div class="panel">
+    <h2>Claw machine 🧸</h2>
+    <div class="machine">
+     <div class="machine-window">
+      <div class="claw" id="claw"></div>
+      <div class="prize-toy" id="toy">🧸</div>
+     </div>
+     <p style="color:#432b43">Move the claw, then drop it!</p>
+     <div class="machine-controls">
+      <button onclick="moveClaw(-1)">←</button>
+      <button onclick="dropClaw()">DROP!</button>
+      <button onclick="moveClaw(1)">→</button>
+     </div>
     </div>
-    <div class="game-card">
-      <div class="emoji">💗</div><h2>How well do you know us?</h2>
-      <p>Let's see how much you remember about our story.</p>
-      <button class="primary" onclick="startQuiz()">Start our quiz</button>
+    <p id="claw-result">Try to catch your birthday surprise.</p>
+   </div>
+   <div class="panel">
+    <h2>Couple quiz 💌</h2>
+    <div id="quiz">
+     <div class="quiz-question" id="question"></div>
+     <div id="answers"></div>
+     <p id="quiz-feedback"></p>
     </div>
-    <div class="game-card">
-      <div class="emoji">🃏</div><h2>Memory Match</h2>
-      <p>Find all the matching pairs.</p>
-      <button class="primary" onclick="startMemory()">Play memory match</button>
-    </div>
+   </div>
+   <div class="panel">
+    <h2>Memory match ✨</h2>
+    <p>Find the matching pairs.</p>
+    <div class="card-grid" id="cards"></div>
+    <p id="match-status">Find all three pairs!</p>
+    <button onclick="startMatch()">Restart game</button>
+   </div>
   </div>
-
-  <div class="panel" style="text-align:center">
-    <h2>When you're ready...</h2>
-    <p>You've collected <strong><span class="coinCount">0</span> coins</strong>.</p>
-    <button class="primary" onclick="go('gallery')">Continue to our memories →</button>
+  <div class="nav">
+   <button onclick="show('gallery')">Visit our gallery →</button>
+   <button onclick="show('final')">Go to the final surprise ♡</button>
   </div>
+ </div>
 </section>
 
 <section id="gallery" class="screen">
-  <div class="topbar">
-    <button class="soft" onclick="go('arcade')">← Arcade</button>
-    <div class="coins">🪙 <span class="coinCount">0</span> coins</div>
+ <div class="screen-content">
+  <div class="eyebrow">OUR LITTLE COLLECTION</div>
+  <h1>Memories worth keeping.</h1>
+  <div class="gallery">
+   <figure><img src="1000325912.jpeg" alt="Our photo"><figcaption>Remember this photo we made at the beginning of our relationship 🤭</figcaption></figure>
+   <figure><img src="97694452-46f1-487b-b0a7-8d50be5d58dd.jpeg" alt="Birthday gift"><figcaption>I won’t forget the gift you bought on my bday. It felt so special to me. And I wish I could sleep on it every night. I love how you are so sweet.</figcaption></figure>
+   <figure><img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Anime couple"><figcaption>Our little anime universe. ♡</figcaption></figure>
   </div>
+  <div class="nav">
+   <button onclick="show('room')">Back to the bedroom</button>
+   <button onclick="show('final')">The final surprise →</button>
+  </div>
+ </div>
+</section>
+
+<section id="final" class="screen">
+ <div class="confetti" id="confetti"></div>
+ <div class="screen-content">
+  <div class="eyebrow">ACHIEVEMENT UNLOCKED ✦</div>
+  <h1>Congratulations!</h1>
   <div class="panel">
-    <div class="eyebrow">A little collection</div>
-    <h1>Things I never want to forget ♡</h1>
-    <div class="gallery">
-      <div class="gallery-card">
-        <img src="1000325912.jpeg" alt="Our couple picture">
-        <p><strong>Our beginning 🤭</strong><br>Remember this photo we made at the beginning of our relationship 🤭</p>
-      </div>
-      <div class="gallery-card">
-        <img src="97694452-46f1-487b-b0a7-8d50be5d58dd.jpeg" alt="Birthday gift">
-        <p><strong>A birthday memory 🎁</strong><br>I won’t forget the gift you bought on my bday. It felt so special to me. And I wish I could sleep on it every night. I love how you are so sweet.</p>
-      </div>
-      <div class="gallery-card">
-        <img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Anime couple">
-        <p><strong>Our little world</strong><br>A tiny anime version of us, kept in one place.</p>
-      </div>
-    </div>
+   <img class="award-photo" src="1000325917.jpeg" alt="Teddy">
+   <div style="font-size:48px">🏆</div>
+   <h2>Award winning best boyfriend of the year</h2>
+   <p>To one year of us being together and way more. I love you so much Teddy.</p>
+   <div class="small">AWARDED TO: TEDDY ♡</div>
   </div>
-  <div class="panel" style="text-align:center">
-    <h2>One last thing...</h2>
-    <p>There's an award waiting for someone very special.</p>
-    <button class="primary" onclick="go('award');celebrate()">Reveal the award ♡</button>
-  </div>
+  <h2>And now… one last dance.</h2>
+  <img class="character-gif dance" src="9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif" alt="Our anime couple dancing">
+  <p>One year down. So many memories still waiting for us. ❤️‍🩹</p>
+  <button onclick="show('room')">Explore our world again ↺</button>
+ </div>
 </section>
-
-<section id="award" class="screen center">
-  <div class="award-card">
-    <div class="eyebrow">A very special announcement</div>
-    <div style="font-size:45px">🏆</div>
-    <img class="award-photo" src="1000325917.jpeg" alt="Teddy">
-    <h1>Congratulations!</h1>
-    <h2>Award winning best boyfriend of the year</h2>
-    <p>To one year of us being together and way more. I love you so much Teddy.</p>
-    <div class="dancers">
-      <div id="bearDance"></div>
-      <div id="teddyDance"></div>
-    </div>
-    <p class="muted">Here's to our story, and all the chapters still waiting for us. ♡</p>
-    <button class="primary" onclick="celebrate()">Celebrate again 🎉</button>
-  </div>
-</section>
-
-<div id="travel">
-  <div class="travel-scene">
-    <p class="eyebrow">Moving to our next little adventure...</p>
-    <div class="travel-door"></div>
-    <div class="walkers"><div id="bearWalk"></div><div id="teddyWalk"></div></div>
-  </div>
-</div>
-
-<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-card">
-    <div id="modalEmoji" style="font-size:40px">💗</div>
-    <h2 id="modalTitle"></h2>
-    <p id="modalText"></p>
-    <img id="modalImage" class="hidden" style="width:100%;max-height:270px;object-fit:contain;border-radius:15px" alt="">
-    <button class="primary" onclick="closeModal()">Close ♡</button>
-  </div>
-</div>
-
-<div id="gameModal" class="modal">
-  <div class="modal-card">
-    <button class="soft" style="float:right" onclick="closeGame()">Close ✕</button>
-    <div style="clear:both"></div>
-    <div id="gameContent"></div>
-  </div>
-</div>
-
-<footer>Made with love · For Teddy & Bear ♡</footer>
 
 <script>
-/* FULL BODY SVG CHARACTERS */
-
-function character(type){
-  const bear = type === 'bear';
-  const skin = bear ? '#8d573f' : '#70452f';
-  const hair = bear ? '#211923' : '#211923';
-  const shirt = bear ? '#f0b7cd' : '#25232b';
-  const shorts = bear ? '#9c6685' : '#30303a';
-  const bow = bear ? `
-    <path d="M85 48 Q60 20 68 55 Q72 70 91 57 Q110 70 114 52 Q119 23 94 48Z" fill="#ed9fbe"/>
-    <circle cx="91" cy="52" r="5" fill="#d879a0"/>` : `
-    <path d="M112 108 Q130 120 124 140" stroke="#d5d5e5" stroke-width="3" fill="none"/>`;
-
-  return `
-  <svg class="character" viewBox="0 0 180 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${bear?'Bear':'Teddy'}, full body anime character">
-    <g class="body">
-      <!-- Hair behind head -->
-      <path d="M57 55 Q49 4 93 12 Q142 7 139 60 L132 91 L60 88Z" fill="${hair}"/>
-      <!-- Legs -->
-      <path d="M72 190 L69 247 Q68 264 80 265 L90 265 L93 200Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
-      <path d="M102 194 L105 248 Q105 264 117 264 L127 263 L119 194Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
-      <!-- Shoes -->
-      <path d="M68 252 Q54 257 57 269 Q70 277 94 268 L92 260Z" fill="#453441"/>
-      <path d="M105 254 Q97 264 103 272 Q121 279 139 268 L129 257Z" fill="#453441"/>
-      <!-- Body -->
-      <path d="M67 100 Q90 89 116 101 L130 183 Q126 199 91 200 Q60 199 58 183Z" fill="${shirt}" stroke="#69475b" stroke-width="2"/>
-      <!-- Arms -->
-      <path d="M67 108 Q51 112 48 144 L41 173 Q39 184 48 185 Q56 185 59 174 L76 137Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
-      <path d="M116 108 Q132 111 137 143 L145 171 Q148 183 138 186 Q130 185 127 174 L108 137Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
-      <!-- Neck -->
-      <path d="M82 82 L82 105 Q94 115 106 103 L105 82Z" fill="${skin}"/>
-      <!-- Head -->
-      <ellipse cx="94" cy="57" rx="39" ry="45" fill="${skin}" stroke="#57362f" stroke-width="2"/>
-      <!-- Hair fringe -->
-      <path d="M55 53 Q51 17 88 14 Q128 4 137 45 Q126 33 116 39 Q105 20 93 39 Q79 25 68 53 Q62 65 55 53Z" fill="${hair}"/>
-      <path d="M60 52 Q72 38 84 43 M85 39 Q99 31 108 43 M108 41 Q121 34 131 51" fill="none" stroke="#493044" stroke-width="4" stroke-linecap="round"/>
-      <!-- Ears -->
-      <ellipse cx="55" cy="60" rx="7" ry="11" fill="${skin}"/>
-      <ellipse cx="133" cy="60" rx="7" ry="11" fill="${skin}"/>
-      <!-- Face -->
-      <ellipse cx="80" cy="61" rx="3.3" ry="4.5" class="eye"/>
-      <ellipse cx="108" cy="61" rx="3.3" ry="4.5" class="eye"/>
-      <path d="M89 77 Q95 82 101 76" stroke="#75434b" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M69 73 Q77 78 84 73 M105 73 Q113 78 120 73" stroke="#c47d83" stroke-width="3" opacity=".5" fill="none"/>
-      ${bow}
-      <!-- Clothing details -->
-      ${bear ? '<path d="M89 111 L95 124 L101 111" fill="#fff1f5"/><path d="M94 126 L94 167" stroke="#fff1f5" stroke-width="2"/>' : '<path d="M93 111 L96 125 L103 111" fill="#ddd8e5"/><path d="M95 125 L103 150" stroke="#ddd8e5" stroke-width="2"/>'}
-      <path d="M60 181 Q94 193 128 181" stroke="#6b435b" stroke-width="2" fill="none"/>
-      <path d="M70 200 L72 207 M117 200 L116 207" stroke="#6b435b" stroke-width="2"/>
-    </g>
-  </svg>`;
+const screens=['welcome','intro','room','hallway','arcade','gallery','final'];
+function show(id){
+ screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='final')makeConfetti();
 }
-
-document.getElementById('bearRoom').innerHTML = character('bear');
-document.getElementById('teddyRoom').innerHTML = character('teddy');
-document.getElementById('bearDance').innerHTML = character('bear');
-document.getElementById('teddyDance').innerHTML = character('teddy');
-document.getElementById('bearWalk').innerHTML = character('bear');
-document.getElementById('teddyWalk').innerHTML = character('teddy');
-
-/* NAVIGATION AND COINS */
-
-let coins = 0;
-const earned = new Set();
-
-function go(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  updateCoins();
-  window.scrollTo({top:0,behavior:'smooth'});
+function transitionTo(id){
+ show('hallway');
+ setTimeout(()=>show(id),4100);
 }
-
-function updateCoins(){
-  document.querySelectorAll('.coinCount').forEach(el=>el.textContent=coins);
+function unlock(){
+ const v=document.getElementById('password').value.trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ');
+ if(v==='29 december 2025'){
+  document.getElementById('error').style.display='none';show('intro');
+ }else document.getElementById('error').style.display='block';
 }
-
-function addCoins(amount,id){
-  if(earned.has(id))return;
-  earned.add(id);
-  coins+=amount;
-  updateCoins();
-}
-
-/* PASSWORD */
-
-function checkPassword(){
-  const value=document.getElementById('passwordInput').value.trim().toLowerCase();
-  const accepted=['29 december 2025','29/12/2025','29-12-2025','29.12.2025','29 december'];
-  if(accepted.includes(value)){
-    document.getElementById('passwordError').textContent='';
-    go('bedroom');
-  }else{
-    document.getElementById('passwordError').textContent='Not quite! Try the date our story began. ♡';
-  }
-}
-document.getElementById('passwordInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter')checkPassword();
-});
-
-/* ROOM MEMORIES */
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 
 const memories={
-  teddy:{
-    emoji:'🧸',title:'Teddy & Bear',
-    text:'A teddybear. Cute how an object became something so tied to our relationship. Like you say Teddy goes wherever Bear goes they are never apart.'
-  },
-  letter:{
-    emoji:'💌',title:'A letter for you',
-    text:'One year of us. And I don’t regret whatever day we started dating. Even if we both don’t know it. I love you so much. You mean the whole world to me. And I want to spend eternity proving that love.'
-  },
-  photo:{
-    emoji:'📸',title:'Remember this?',
-    text:'Remember this photo we made at the beginning of our relationship 🤭',
-    image:'1000325912.jpeg'
-  }
+ bear:{label:'THE TEDDY BEAR',title:'Bear and Teddy 🧸',text:'A teddybear. Cute how an object became so tied to our relationship. Like you say Teddy goes wherever Bear goes they are never apart.'},
+ letter:{label:'A LETTER FOR YOU',title:'One year of us.',text:'One year of us. And I don’t regret whatever day we started dating. Even if we both don’t know it. I love you so much. You mean the whole world to me. And I want to spend eternity proving that love.'},
+ photo:{label:'OUR FIRST MEMORIES',title:'Remember this? 🤭',text:'Remember this photo we made at the beginning of our relationship 🤭',image:'1000325912.jpeg'},
+ gift:{label:'A BIRTHDAY MEMORY',title:'Your gift. ❤️',text:'I won’t forget the gift you bought on my bday. It felt so special to me. And I wish I could sleep on it every night. I love how you are so sweet.',image:'97694452-46f1-487b-b0a7-8d50be5d58dd.jpeg'}
 };
-
-function openMemory(key){
-  const item=memories[key];
-  document.getElementById('modalEmoji').textContent=item.emoji;
-  document.getElementById('modalTitle').textContent=item.title;
-  document.getElementById('modalText').textContent=item.text;
-  const img=document.getElementById('modalImage');
-  if(item.image){img.src=item.image;img.classList.remove('hidden')}
-  else{img.classList.add('hidden')}
-  document.getElementById('modal').classList.add('show');
+function openMemory(k){
+ const m=memories[k];
+ document.getElementById('memory-label').textContent=m.label;
+ document.getElementById('memory-title').textContent=m.title;
+ document.getElementById('memory-text').textContent=m.text;
+ const img=document.getElementById('memory-image');
+ if(m.image){img.src=m.image;img.classList.remove('hidden')}else{img.removeAttribute('src');img.classList.add('hidden')}
+ document.getElementById('memory').classList.add('show');
+ document.getElementById('memory').scrollIntoView({behavior:'smooth',block:'center'});
 }
-function closeModal(){document.getElementById('modal').classList.remove('show')}
+function closeMemory(){document.getElementById('memory').classList.remove('show')}
 
-/* ROOM TRANSITION */
+let score=0;
+function addPoints(n){score+=n;document.getElementById('score').textContent=score}
 
-function travelTo(destination){
-  const overlay=document.getElementById('travel');
-  overlay.classList.add('show');
-  setTimeout(()=>{
-    go(destination);
-    overlay.classList.remove('show');
-  },2000);
-}
-
-/* GAME WINDOW */
-
-function openGame(name){
-  document.getElementById('gameModal').classList.add('show');
-  if(name==='claw')setupClaw();
-}
-function closeGame(){document.getElementById('gameModal').classList.remove('show')}
-
-/* CLAW MACHINE */
-
-const prizes=[
-  {emoji:'🧸',title:'A little teddy',message:'A teddybear. Cute how an object became so tied to our relationship. Teddy goes wherever Bear goes. They are never apart.'},
-  {emoji:'💗',title:'A little love',message:'One year of us. I love you so much. You mean the whole world to me.'},
-  {emoji:'🎁',title:'A birthday memory',message:'I won’t forget the gift you bought on my birthday. It felt so special to me.'},
-  {emoji:'💌',title:'A little letter',message:'I want to spend eternity proving that love. Thank you for being part of my story.'}
-];
-let clawPosition=1;
-let clawBusy=false;
-let collected=new Set();
-
-function setupClaw(){
-  document.getElementById('gameContent').innerHTML=`
-    <div class="eyebrow">Prize machine</div>
-    <h2>The Claw Machine 🧸</h2>
-    <p>Move the claw above a prize, then press DROP.</p>
-    <div class="claw-machine">
-      <div class="machine-top"></div><div class="machine-rail"></div>
-      <div class="claw" id="claw"></div>
-      <div class="prize-area">
-        ${prizes.map((p,i)=>`<span class="prize" id="prize${i}">${p.emoji}</span>`).join('')}
-      </div>
-    </div>
-    <div class="controls">
-      <button onclick="moveClaw(-1)">← Left</button>
-      <button class="primary" onclick="dropClaw()">DROP ↓</button>
-      <button onclick="moveClaw(1)">Right →</button>
-    </div>
-    <p class="muted" id="clawMessage">${collected.size} of 4 prizes collected.</p>
-    <div id="prizeMemory"></div>`;
-  positionClaw();
-}
-function positionClaw(){
-  const claw=document.getElementById('claw');
-  if(claw)claw.style.left=(14+clawPosition*24)+'%';
-}
-function moveClaw(direction){
-  if(clawBusy)return;
-  clawPosition=Math.max(0,Math.min(3,clawPosition+direction));
-  positionClaw();
+// Claw machine: the cable extends, closes, lifts the prize and returns.
+let clawX=46,clawBusy=false,clawWon=false;
+function moveClaw(dir){
+ if(clawBusy||clawWon)return;
+ clawX=Math.max(12,Math.min(80,clawX+dir*12));
+ document.getElementById('claw').style.left=clawX+'%';
 }
 function dropClaw(){
-  if(clawBusy)return;
-  if(collected.has(clawPosition)){
-    document.getElementById('clawMessage').textContent='You already caught that prize. Try another!';
-    return;
-  }
-  clawBusy=true;
-  const selected=clawPosition;
-  const claw=document.getElementById('claw');
-  claw.style.top='225px';
-  document.getElementById('clawMessage').textContent='The claw is reaching for your prize...';
-
+ if(clawBusy||clawWon)return;
+ clawBusy=true;
+ const claw=document.getElementById('claw'),toy=document.getElementById('toy'),result=document.getElementById('claw-result');
+ result.textContent='The claw is reaching down…';
+ claw.style.height='145px';
+ setTimeout(()=>{
+  claw.style.height='65px';
+  toy.style.left='42%';toy.style.bottom='100px';
+  result.textContent='You caught a prize! 🎉';
   setTimeout(()=>{
-    document.getElementById('prize'+selected).classList.add('grabbed');
-    claw.style.top='45px';
-    setTimeout(()=>{
-      collected.add(selected);
-      clawBusy=false;
-      addCoins(5,'claw-'+selected);
-      const p=prizes[selected];
-      document.getElementById('clawMessage').textContent=collected.size+' of 4 prizes collected.';
-      document.getElementById('prizeMemory').innerHTML=`
-        <div class="panel">
-          <div style="font-size:35px">${p.emoji}</div>
-          <h3>${p.title}</h3><p>${p.message}</p><p>+5 coins 🪙</p>
-        </div>`;
-    },650);
-  },650);
+   toy.textContent='🎁';
+   result.textContent='A birthday memory! Open the gallery to see your gift. ❤️';
+   addPoints(10);clawWon=true;clawBusy=false;
+  },550);
+ },850);
 }
 
-/* QUIZ */
-
+// Quiz
 const questions=[
-  {q:'Who said I love you first?',answers:['Me','Teddy','We said it together'],correct:0},
-  {q:'Who confessed first?',answers:['Me','Teddy','Nobody remembers'],correct:1},
-  {q:'Why does Teddy love Bear?',answers:['Because she is herself','Because she is kind','All of the above'],any:true},
-  {q:'What does Teddy mean?',answers:['God’s gift','A teddy bear','A nickname'],correct:0}
+ {q:'Who said “I love you” first?',a:['Me','Teddy','We said it together'],correct:0,why:'You did! ❤️'},
+ {q:'Who confessed first?',a:['Me','Teddy','Neither of us'],correct:1,why:'Teddy did… but he won’t admit it. 🤭'},
+ {q:'Why does Teddy love me?',a:['Because I am me','Because of my smile','All of the above'],correct:-1,why:'Any answer is accepted. He loves you for you. 💗'},
+ {q:'What does Teddy mean?',a:['A little bear','God’s gift','A nickname'],correct:1,why:'God’s gift. Hopefully he remembers! 😭'}
 ];
-let quizIndex=0;
-
-function startQuiz(){
-  quizIndex=0;
-  openGame('quiz');
-  renderQuiz();
-}
+let qi=0,answered=false;
 function renderQuiz(){
-  const content=document.getElementById('gameContent');
-  if(quizIndex>=questions.length){
-    content.innerHTML=`<div style="font-size:45px">💗</div><h2>Quiz completed!</h2><p>You made it through all four questions. Well done, Teddy. ♡</p><button class="primary" onclick="closeGame()">Back to arcade</button>`;
-    return;
-  }
-  const q=questions[quizIndex];
-  content.innerHTML=`
-    <div class="eyebrow">Question ${quizIndex+1} of 4</div>
-    <h2>How well do you know us?</h2>
-    <div class="quiz-question">${q.q}</div>
-    <div class="answer-list">${q.answers.map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join('')}</div>
-    <p id="quizFeedback" class="muted"></p>`;
+ const q=questions[qi];answered=false;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('quiz-feedback').textContent='';
+ document.getElementById('answers').innerHTML='';
+ q.a.forEach((a,i)=>{
+  const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>answerQuiz(i);document.getElementById('answers').appendChild(b);
+ });
 }
-function answerQuiz(choice){
-  const q=questions[quizIndex];
-  const correct=q.any||choice===q.correct;
-  if(correct){
-    addCoins(10,'quiz-'+quizIndex);
-    document.getElementById('quizFeedback').textContent=q.any?'Any answer counts for this one! +10 coins 💗':'Correct! +10 coins 🪙';
-  }else{
-    document.getElementById('quizFeedback').textContent='Not quite! The answer was '+q.answers[q.correct]+'.';
-  }
-  document.querySelectorAll('.answer-list button').forEach(b=>b.disabled=true);
-  const next=document.createElement('button');
-  next.className='primary';
-  next.style.marginTop='15px';
-  next.textContent=quizIndex===3?'Finish quiz':'Next question →';
-  next.onclick=()=>{quizIndex++;renderQuiz()};
-  document.getElementById('gameContent').appendChild(next);
+function answerQuiz(i){
+ if(answered)return;answered=true;
+ const q=questions[qi],correct=q.correct===-1||i===q.correct;
+ document.getElementById('quiz-feedback').textContent=(correct?'Correct! ✨ ':'Not quite! ') + q.why;
+ if(correct)addPoints(5);
+ const b=document.createElement('button');b.textContent=qi===questions.length-1?'Play again':'Next question →';
+ b.onclick=()=>{qi=(qi+1)%questions.length;renderQuiz()};
+ document.getElementById('answers').appendChild(b);
 }
+renderQuiz();
 
-/* MEMORY MATCH */
-
-const symbols=['💗','🧸','💌','🌸','🎀','⭐'];
-let memoryCards=[],firstCard=null,locked=false,pairs=0,memoryRound=0;
-
-function startMemory(){
-  memoryCards=[...symbols,...symbols].sort(()=>Math.random()-.5);
-  firstCard=null;locked=false;pairs=0;memoryRound++;
-  openGame('memory');
-  renderMemory();
+// Matching game
+let first=null,locked=false,matches=0;
+function startMatch(){
+ first=null;locked=false;matches=0;
+ const symbols=['🧸','💌','💗','🧸','💌','💗'].sort(()=>Math.random()-.5);
+ const grid=document.getElementById('cards');grid.innerHTML='';
+ symbols.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='memory-tile';b.textContent='?';b.dataset.symbol=s;b.dataset.index=i;
+  b.onclick=()=>flipCard(b);grid.appendChild(b);
+ });
+ document.getElementById('match-status').textContent='Find all three pairs!';
 }
-function renderMemory(){
-  document.getElementById('gameContent').innerHTML=`
-    <div class="eyebrow">Find the pairs</div><h2>Memory Match 🃏</h2>
-    <p>Find all six matching pairs.</p>
-    <div class="memory-grid">${memoryCards.map((s,i)=>`<button class="memory-card" id="memory${i}" onclick="flipMemory(${i})">?</button>`).join('')}</div>
-    <p id="memoryStatus" class="muted">Pairs found: 0 / 6</p>`;
+function flipCard(b){
+ if(locked||b.textContent!=='?')return;
+ b.textContent=b.dataset.symbol;
+ if(!first){first=b;return}
+ if(first.dataset.symbol===b.dataset.symbol){
+  first.disabled=true;b.disabled=true;first=null;matches++;addPoints(3);
+  if(matches===3)document.getElementById('match-status').textContent='You found every pair! +9 points! 🎉';
+ }else{
+  locked=true;const old=first;first=null;
+  setTimeout(()=>{old.textContent='?';b.textContent='?';locked=false},850);
+ }
 }
-function flipMemory(i){
-  if(locked)return;
-  const card=document.getElementById('memory'+i);
-  if(card.classList.contains('open')||card.classList.contains('matched'))return;
-  card.textContent=memoryCards[i];
-  card.classList.add('open');
-  if(firstCard===null){firstCard=i;return}
-  const first=firstCard;
-  firstCard=null;
-  if(memoryCards[first]===memoryCards[i]){
-    document.getElementById('memory'+first).classList.add('matched');
-    card.classList.add('matched');
-    pairs++;
-    addCoins(5,'match-'+memoryRound+'-'+pairs);
-    document.getElementById('memoryStatus').textContent='Pairs found: '+pairs+' / 6 · +5 coins!';
-    if(pairs===6){
-      addCoins(10,'matchbonus-'+memoryRound);
-      document.getElementById('memoryStatus').textContent='All pairs found! +10 bonus coins. You did it! 💗';
-    }
-  }else{
-    locked=true;
-    setTimeout(()=>{
-      document.getElementById('memory'+first).textContent='?';
-      card.textContent='?';
-      document.getElementById('memory'+first).classList.remove('open');
-      card.classList.remove('open');
-      locked=false;
-    },850);
-  }
+startMatch();
+
+function makeConfetti(){
+ const box=document.getElementById('confetti');
+ if(box.dataset.done)return;box.dataset.done='yes';
+ for(let i=0;i<65;i++){
+  const p=document.createElement('i');p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*3+'s';
+  p.style.background=['#f6a8c5','#ffe4a8','#c7b5ed','#fff'][i%4];box.appendChild(p);
+ }
 }
-
-/* CONFETTI */
-
-function celebrate(){
-  const symbols=['💗','✨','🌸','🎀','⭐','💖'];
-  for(let i=0;i<65;i++){
-    const piece=document.createElement('div');
-    piece.className='confetti';
-    piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    piece.style.left=Math.random()*100+'vw';
-    piece.style.animationDelay=Math.random()*1.5+'s';
-    piece.style.fontSize=(12+Math.random()*15)+'px';
-    document.body.appendChild(piece);
-    setTimeout(()=>piece.remove(),5000);
-  }
-}
-
-updateCoins();
 </script>
 </body>
 </html>
