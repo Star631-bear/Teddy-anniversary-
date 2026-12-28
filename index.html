@@ -1,58 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Universe ♡</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teddy's Anniversary Universe ♡</title>
 <style>
-body {
-    background: #101827;
-    color: #fff0dc;
-    font-family: Georgia, serif;
-    text-align: center;
-    padding: 40px 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#fff0dc;
+ font-family:Georgia,serif;text-align:center;
+ min-height:100vh;
 }
-
-h1 {
-    color: #e8b6c5;
-    font-size: 32px;
+.screen{display:none;padding:35px 18px;min-height:100vh}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{color:#e8b6c5;font-size:32px}
+h2{color:#e8b6c5}
+p{font-size:17px;line-height:1.7}
+button{
+ background:#762f4d;color:#fff0dc;border:1px solid #d9a6a9;
+ border-radius:12px;padding:13px 20px;font-size:16px;
+ margin:8px;cursor:pointer
 }
-
-p {
-    font-size: 18px;
-    line-height: 1.8;
+button:active{transform:scale(.96)}
+.card{
+ background:#202b40;border:1px solid #76536b;
+ border-radius:18px;padding:20px;margin:12px;
+ width:min(100%,420px)
 }
-
-.teddy {
-    font-size: 100px;
-    margin: 30px;
+.small{color:#c9b9c5;font-size:13px}
+input{
+ padding:13px;border-radius:10px;border:1px solid #d9a6a9;
+ background:#202b40;color:white;font-size:17px;width:90%;
+ max-width:280px;text-align:center
 }
-
-button {
-    background: #8b354f;
-    color: white;
-    border: none;
-    padding: 15px 25px;
-    border-radius: 25px;
-    font-size: 17px;
+.room{
+ width:100%;max-width:440px;min-height:390px;
+ background:linear-gradient(#26344c 65%,#583d4d 65%);
+ border:3px solid #b58a8b;border-radius:18px;
+ padding:15px;display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;align-content:center
 }
+.object{
+ background:#182337;border:1px solid #b58a8b;
+ border-radius:14px;padding:18px 5px;
+ font-size:38px;cursor:pointer;
+ animation:float 3s ease-in-out infinite
+}
+.object span{display:block;font-size:13px;color:#fff0dc}
+@keyframes float{50%{transform:translateY(-6px)}}
+#message{
+ background:#762f4d;padding:18px;border-radius:14px;
+ margin:15px;max-width:400px;display:none
+}
+.prize{font-size:55px;animation:float 2s infinite}
+#award{border:2px solid #d9b66e;padding:25px;border-radius:18px;background:#202b40}
 </style>
 </head>
-
 <body>
 
-<h1>Welcome to Our Little Universe ♡</h1>
+<section id="welcome" class="screen active">
+ <div class="small">✦ A SPECIAL MISSION ✦</div>
+ <h1>WELCOME TO OUR UNIVERSE</h1>
+ <div class="prize">🌙</div>
+ <p>A little world made especially for you.</p>
+ <div class="card">
+  <p>PLAYER 01: TEDDY</p>
+  <p>Enter your secret password to continue.</p>
+  <input id="password" placeholder="Your secret password">
+  <br>
+  <button onclick="enter()">UNLOCK YOUR WORLD →</button>
+  <p class="small" id="error"></p>
+ </div>
+</section>
 
-<p>A little world made just for you.</p>
+<section id="intro" class="screen">
+ <div class="prize">✨</div>
+ <h1>MISSION UNLOCKED</h1>
+ <p>You've entered a little universe filled with memories, surprises and appreciation.</p>
+ <button onclick="show('room')">ENTER THE ROOM →</button>
+</section>
 
-<div class="teddy">🧸</div>
+<section id="room" class="screen">
+ <h1>THE MEMORY ROOM</h1>
+ <p>Look around. Some things are waiting for you.</p>
+ <div class="room">
+  <button class="object" onclick="reveal('A little teddy, just for you. Give him a tap! 🧸')">🧸<span>Teddy bear</span></button>
+  <button class="object" onclick="reveal('A little frame holding a special place in this universe. ♡')">🖼️<span>Memory wall</span></button>
+  <button class="object" onclick="reveal('Some moments become memories we keep close. Thank you for ours. ✨')">💌<span>Memory box</span></button>
+  <button class="object" onclick="reveal('You found a hidden heart! ❤️')">❤️<span>Secret object</span></button>
+ </div>
+ <div id="message"></div>
+ <button onclick="show('arcade')">VISIT THE ARCADE →</button>
+</section>
 
-<p>Someone very special made this little place for you.</p>
+<section id="arcade" class="screen">
+ <h1>THE LITTLE ARCADE</h1>
+ <p>Ready to win a prize?</p>
+ <div class="card">
+  <div class="prize" id="claw">🎮</div>
+  <p id="gameText">Tap the button to try your luck!</p>
+  <button onclick="play()">GRAB A PRIZE!</button>
+ </div>
+ <button onclick="show('final')">CLAIM FINAL REWARD →</button>
+ <button onclick="show('room')">← BACK TO ROOM</button>
+</section>
 
-<button onclick="alert('You are loved more than you know! ♡')">
-Open your surprise ♡
-</button>
+<section id="final" class="screen">
+ <div id="award">
+  <div class="small">✦ THE ANNIVERSARY COLLECTION ✦</div>
+  <div class="prize">🏆</div>
+  <h1>SPECIAL RECOGNITION AWARD</h1>
+  <h2>TEDDY</h2>
+  <p>For being a special part of my story.</p>
+  <hr>
+  <p>Thank you for the memories, the laughter, the little moments and everything that makes our story ours.</p>
+  <h2>ACHIEVEMENT UNLOCKED</h2>
+  <p>YOU ARE APPRECIATED. ♡</p>
+  <button onclick="appreciation()">OPEN YOUR FINAL SURPRISE</button>
+ </div>
+ <div id="finalMessage" class="card" style="display:none">
+  <h2>A LITTLE SOMETHING FROM ME ♡</h2>
+  <p>You matter, you are appreciated, and I'm grateful for the memories we've made. Happy anniversary! ❤️</p>
+  <div class="prize">💗</div>
+ </div>
+</section>
 
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function enter(){
+ const password=document.getElementById('password').value.trim();
+ if(password.toLowerCase()==='teddy'){
+  show('intro');
+ }else{
+  document.getElementById('error').textContent='Not quite! Try again ♡';
+ }
+}
+function reveal(text){
+ const box=document.getElementById('message');
+ box.textContent=text;
+ box.style.display='block';
+}
+function play(){
+ const prizes=['🧸','❤️','🌟','🎁','🏆'];
+ const prize=prizes[Math.floor(Math.random()*prizes.length)];
+ document.getElementById('claw').textContent=prize;
+ document.getElementById('gameText').textContent='YOU WON '+prize+'! Congratulations!';
+}
+function appreciation(){
+ document.getElementById('finalMessage').style.display='block';
+}
+</script>
 </body>
 </html>
