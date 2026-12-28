@@ -5,449 +5,492 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Little Universe ♡</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
-
 :root {
-  --night:#11121d;
-  --panel:#1b1c2b;
-  --cream:#f4e9d8;
-  --pink:#d99aa9;
-  --red:#a64e60;
-  --muted:#aaa6b2;
+  --night:#171522;
+  --plum:#382638;
+  --wine:#713c55;
+  --pink:#e9b6c8;
+  --cream:#fff1df;
+  --gold:#e8c98e;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--night);
-  color:var(--cream);
-  font-family:'Poppins',sans-serif;
-  min-height:100vh;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--night);color:var(--cream);
+  font-family:Georgia,serif;min-height:100vh;
   overflow-x:hidden;
 }
-
-button,input { font:inherit; }
-
-button { cursor:pointer; }
-
-.stars {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.screen{
+  display:none;min-height:100vh;padding:28px 18px;
+  align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;
+}
+.screen.active{display:flex;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stars{
+  position:absolute;inset:0;pointer-events:none;opacity:.7;
   background-image:
-    radial-gradient(1px 1px at 20% 30%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 80% 20%,#e9b8c6 99%,transparent),
-    radial-gradient(1px 1px at 60% 70%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 35% 85%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 90% 75%,#e9b8c6 99%,transparent);
-  background-size:250px 250px;
-  opacity:.55;
-  animation:twinkle 5s infinite alternate;
+    radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 80% 15%,#f5d6e4 50%,transparent 60%),
+    radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 90% 80%,#e8c98e 50%,transparent 60%),
+    radial-gradient(1px 1px at 20% 90%,#fff 50%,transparent 60%);
+  background-size:230px 230px;
 }
-
-@keyframes twinkle {
-  from { opacity:.25; }
-  to { opacity:.8; }
+.panel{
+  position:relative;z-index:1;width:min(100%,760px);
+  padding:30px 22px;border:1px solid #d8b0c455;
+  border-radius:24px;background:#292235eF;
+  box-shadow:0 20px 70px #0007;
 }
-
-.screen {
-  position:relative;
-  z-index:1;
-  min-height:100vh;
-  display:none;
-  padding:35px 20px;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(32px,8vw,58px);font-weight:normal;margin:12px 0}
+h2{font-size:clamp(25px,6vw,38px);font-weight:normal;margin:8px 0 14px}
+p{line-height:1.7;color:#f3dfe5}
+.small{font-size:13px;color:#cbb8c7}
+input{
+  width:min(100%,330px);padding:15px;border-radius:12px;
+  border:1px solid #d9b4c6;background:#1b1926;color:white;
+  text-align:center;font-size:16px;margin:12px 0;
 }
-
-.screen.active { display:flex; }
-
-.eyebrow {
-  color:var(--pink);
-  font-family:'DM Mono',monospace;
-  font-size:11px;
-  letter-spacing:3px;
-  text-transform:uppercase;
+.btn{
+  border:1px solid #e8c98e88;background:linear-gradient(135deg,#87516b,#58364f);
+  color:white;padding:13px 22px;border-radius:30px;margin:7px;
+  transition:.2s;box-shadow:0 5px 20px #0003;
 }
-
-h1,h2,h3 {
-  font-family:'Playfair Display',serif;
-  font-weight:500;
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.btn.secondary{background:#ffffff12;border-color:#ffffff40}
+.error{color:#ffb9c9;min-height:22px;font-size:13px}
+.room-wrap{width:min(100%,900px);position:relative;z-index:1}
+.room-title{margin-bottom:6px}
+.room-subtitle{margin-top:0;color:#d9bdcc}
+.bedroom{
+  position:relative;min-height:480px;overflow:hidden;
+  border:2px solid #c99cae66;border-radius:22px;
+  background:linear-gradient(#413249 0%,#5b4055 60%,#382b3d 60%,#2a2433 100%);
+  box-shadow:inset 0 0 60px #160f22;
 }
-
-h1 {
-  font-size:clamp(38px,9vw,65px);
-  line-height:1.1;
-  margin:18px 0;
+.wall-decor{
+  position:absolute;top:18px;left:0;right:0;color:#f1d6e0;
+  font-size:12px;letter-spacing:4px;opacity:.65;
 }
-
-h2 { font-size:34px; margin:12px 0; }
-
-p {
-  color:var(--muted);
-  line-height:1.8;
-  font-size:14px;
+.window{
+  position:absolute;top:50px;left:7%;width:24%;height:145px;
+  border:5px solid #b88d9c;border-radius:8px;
+  background:linear-gradient(#24263f,#615071);
+  box-shadow:inset 0 0 25px #b9a6dc55;
 }
-
-button {
-  border:1px solid #694653;
-  background:var(--red);
-  color:white;
-  padding:13px 23px;
-  border-radius:5px;
-  transition:.2s;
+.window:before,.window:after{content:"";position:absolute;background:#b88d9c}
+.window:before{width:4px;height:100%;left:50%}
+.window:after{height:4px;width:100%;top:50%}
+.moon{position:absolute;top:17px;right:18px;font-size:27px}
+.picture{
+  position:absolute;top:48px;right:7%;width:29%;
+  background:#f7e7d8;padding:7px 7px 20px;
+  border:3px solid #d8b77e;border-radius:3px;
+  transform:rotate(2deg);box-shadow:0 6px 15px #17101c88;
+  cursor:pointer;
 }
-
-button:hover {
-  transform:translateY(-2px);
-  background:#bd6478;
+.picture img{width:100%;display:block;aspect-ratio:1.35;object-fit:cover}
+.picture span{display:block;color:#594050;font-size:10px;margin-top:5px}
+.bed{
+  position:absolute;left:25%;right:25%;bottom:65px;height:150px;
+  border-radius:15px 15px 5px 5px;background:#76516a;
+  border:5px solid #c49aab;box-shadow:0 15px 20px #17101c88;
 }
-
-input {
-  background:#222332;
-  border:1px solid #65505a;
-  padding:14px;
-  border-radius:5px;
-  color:white;
-  width:min(280px,90vw);
-  outline:none;
-  margin:12px 0;
-  text-align:center;
+.bed:before{
+  content:"";position:absolute;left:0;right:0;top:12px;height:45px;
+  background:#f1d9df;border-radius:8px;
 }
-
-.panel {
-  background:rgba(27,28,43,.94);
-  border:1px solid #393344;
-  padding:25px;
-  border-radius:10px;
-  width:min(560px,100%);
-  box-shadow:0 15px 50px #0005;
+.bed:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:45px;
+  background:#9e6c84;border-top:3px solid #d5a5b8;
 }
-
-.small {
-  font-family:'DM Mono',monospace;
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--pink);
+.bed-label{position:absolute;z-index:2;bottom:15px;left:0;right:0;font-size:10px;letter-spacing:2px}
+.couple{
+  position:absolute;z-index:3;left:50%;bottom:150px;
+  width:min(52%,300px);transform:translateX(-50%);
+  animation:float 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 10px #17101c66);
 }
-
-.hero-image {
-  width:min(310px,85vw);
-  max-height:330px;
-  object-fit:cover;
-  border:5px solid #343040;
-  border-radius:8px;
-  margin:20px auto;
-  box-shadow:0 12px 35px #0008;
+.couple img{width:100%;max-height:190px;object-fit:contain}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+.desk{
+  position:absolute;right:5%;bottom:58px;width:20%;height:65px;
+  background:#815b55;border:3px solid #c99c82;border-radius:5px;
 }
-
-.profile-row {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  flex-wrap:wrap;
-  margin:25px 0;
+.desk:before{content:"";position:absolute;top:-12px;left:-5px;right:-5px;height:13px;background:#b78a75;border-radius:4px}
+.envelope{
+  position:absolute;z-index:4;right:9%;bottom:133px;font-size:36px;
+  cursor:pointer;animation:bob 2s infinite;
 }
-
-.profile {
-  width:130px;
-  background:#252536;
-  border:1px solid #4a3b4a;
-  padding:10px;
-  border-radius:8px;
+.teddy{
+  position:absolute;z-index:4;left:7%;bottom:61px;font-size:49px;
+  cursor:pointer;animation:bob 2.5s infinite;
 }
-
-.profile img {
-  width:100%;
-  height:145px;
-  object-fit:cover;
-  border-radius:5px;
+@keyframes bob{50%{transform:translateY(-6px)}}
+.object-hint{
+  position:absolute;bottom:12px;left:0;right:0;
+  color:#f0d9e2;font-size:11px;letter-spacing:1px;
 }
-
-.profile span {
-  display:block;
-  margin-top:9px;
-  font-size:12px;
+.clickable{cursor:pointer;transition:transform .2s}
+.clickable:hover{transform:scale(1.08)}
+.room-actions{margin-top:17px}
+.door{
+  display:inline-block;padding:16px 22px;border:2px solid #c99baf;
+  background:linear-gradient(#76516a,#39283f);border-radius:12px 12px 3px 3px;
+  color:#fff0e5;text-decoration:none;box-shadow:0 8px 20px #0005;
 }
-
-.room {
-  width:min(760px,100%);
-  margin:0 auto;
+.game-room{
+  background:radial-gradient(ellipse at top,#68466c,#211d31 65%);
 }
-
-.room-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-  margin:25px 0;
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto;max-width:520px}
+.game-card{
+  padding:20px 10px;border-radius:16px;border:1px solid #e8c98e66;
+  background:#ffffff10;color:#fff1df;min-height:125px;
 }
-
-.object {
-  background:#222332;
-  border:1px solid #4b4050;
-  border-radius:8px;
-  padding:23px 8px;
-  min-height:125px;
-  color:var(--cream);
+.game-card strong{display:block;font-size:28px;margin-bottom:8px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px auto;max-width:550px}
+.memory-card{
+  border:1px solid #e8c98e66;background:#ffffff10;
+  border-radius:15px;padding:16px;min-height:120px;
 }
-
-.object .emoji {
-  display:block;
-  font-size:32px;
-  margin-bottom:10px;
+.memory-card button{background:none;color:inherit;border:0;width:100%}
+.memory-card .symbol{font-size:28px;display:block;margin-bottom:8px}
+.modal{
+  display:none;position:fixed;z-index:20;inset:0;
+  background:#100d1bd9;align-items:center;justify-content:center;padding:18px;
 }
-
-.object small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
+.modal.show{display:flex;animation:fade .25s}
+.modal-box{
+  width:min(100%,440px);max-height:85vh;overflow:auto;
+  background:#fff0e5;color:#483348;border:5px double #bd8a9e;
+  border-radius:18px;padding:25px 20px;box-shadow:0 20px 80px #0009;
 }
-
-.memory-card {
-  display:none;
-  background:#292738;
-  border:1px solid #65505a;
-  padding:22px;
-  border-radius:8px;
-  margin:15px auto;
-  max-width:500px;
-  animation:appear .35s ease;
+.modal-box p{color:#60475a}
+.modal-box h2{color:#75465d}
+.modal-box img{width:100%;border-radius:10px}
+.modal-box .btn{color:white}
+.prize{
+  font-size:42px;margin:15px;
+  animation:float 2s ease-in-out infinite;
 }
-
-.memory-card.show { display:block; }
-
-@keyframes appear {
-  from { opacity:0; transform:translateY(10px); }
-  to { opacity:1; transform:translateY(0); }
+.letter-space{white-space:pre-wrap;text-align:left;line-height:1.8}
+.confetti{
+  position:fixed;top:-20px;width:9px;height:15px;
+  z-index:30;animation:fall 3.5s linear forwards;pointer-events:none;
 }
-
-.prize {
-  font-family:'Playfair Display',serif;
-  color:var(--pink);
-  font-size:25px;
-  margin:20px;
-}
-
-.footer {
-  color:#777383;
-  font-size:10px;
-  margin-top:35px;
-  letter-spacing:1px;
-}
-
-.hidden { display:none !important; }
-
-@media(max-width:420px) {
-  .panel { padding:20px 15px; }
-  .room-grid { gap:9px; }
-  .object { padding:18px 5px; }
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.1}}
+footer{color:#bca8b9;font-size:11px;margin-top:22px}
+@media(max-width:520px){
+ .panel{padding:25px 15px}
+ .bedroom{min-height:440px}
+ .window{height:110px}
+ .picture{top:45px}
+ .bed{left:20%;right:20%;height:130px;bottom:65px}
+ .couple{width:62%;bottom:150px}
+ .couple img{max-height:155px}
+ .desk{width:23%;right:3%}
+ .teddy{left:3%;font-size:40px}
+ .envelope{right:7%;font-size:30px}
+ .game-grid,.gallery-grid{gap:8px}
+ .game-card{padding:15px 6px}
 }
 </style>
 </head>
-
 <body>
-<div class="stars"></div>
 
-<!-- WELCOME SCREEN -->
-<section id="welcome" class="screen active">
-  <div class="eyebrow">A little world made for two</div>
-  <h1>Our Little<br><i>Universe.</i></h1>
-  <p>Somewhere between memories and dreams,<br>there is a little place just for us.</p>
-  <div class="panel">
-    <div class="small">✦ SECRET ENTRANCE ✦</div>
-    <p>Enter the password to unlock your world.</p>
-    <input id="password" type="password" placeholder="Enter secret password">
-    <br>
-    <button onclick="unlock()">Unlock the door ↗</button>
-    <p id="error" style="color:#e49aa9;display:none;">Hmm... try again. ♡</p>
-  </div>
-  <div class="footer">EST. WITH LOVE · OUR LITTLE UNIVERSE</div>
+<!-- PASSWORD ENTRANCE -->
+<section id="entrance" class="screen active">
+ <div class="stars"></div>
+ <div class="panel">
+  <div class="eyebrow">A little world made just for you</div>
+  <div style="font-size:48px;margin:18px">✦ ♡ ✦</div>
+  <h1>Our Little Universe</h1>
+  <p>Somewhere between all our moments,<br>there's a little world waiting for you.</p>
+  <p class="small">A little clue before you enter:</p>
+  <p><em>“The date our story began…”</em></p>
+  <input id="password" type="text" placeholder="Enter the special date" autocomplete="off">
+  <br>
+  <button class="btn" onclick="unlock()">Enter our world ♡</button>
+  <div id="error" class="error"></div>
+  <footer>Made with love, just for you.</footer>
+ </div>
 </section>
 
-<!-- INTRO SCREEN -->
+<!-- INTRO -->
 <section id="intro" class="screen">
-  <div class="eyebrow">ACCESS GRANTED ✦</div>
-  <h1>Mission<br><i>unlocked.</i></h1>
-  <p>Welcome to your very own little universe.</p>
-  <button onclick="showScreen('room')">Enter the room ↗</button>
+ <div class="stars"></div>
+ <div class="panel">
+  <div class="eyebrow">You made it</div>
+  <h1>Welcome, Teddy ♡</h1>
+  <p>I've made a tiny world for you.<br>Take your time. Look around.<br>There are little surprises waiting in every room.</p>
+  <button class="btn" onclick="showScreen('bedroom')">Let's begin →</button>
+ </div>
 </section>
 
-<!-- MAIN ROOM -->
-<section id="room" class="screen">
-  <div class="room">
-    <div class="eyebrow">LOCATION 001 · THE MEMORY ROOM</div>
-    <h1>Welcome home.</h1>
-    <p>A tiny world filled with little pieces of our story.</p>
-
-    <img class="hero-image"
-      src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png"
-      alt="Our anime couple portrait">
-
-    <div class="profile-row">
-      <div class="profile">
-        <img src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="My anime portrait">
-        <span>Player 01 · Me</span>
-      </div>
-      <div class="profile">
-        <img src="783C06BE-C774-4C25-B5B8-A9886C30CFC2.png" alt="Teddy's anime portrait">
-        <span>Player 02 · Teddy</span>
-      </div>
-    </div>
-
-    <div class="small">CHOOSE AN OBJECT TO EXPLORE</div>
-
-    <div class="room-grid">
-      <button class="object" onclick="openMemory('bear')">
-        <span class="emoji">🧸</span>
-        The teddy bear
-        <small>A little message</small>
-      </button>
-
-      <button class="object" onclick="openMemory('wall')">
-        <span class="emoji">🖼️</span>
-        Memory wall
-        <small>A picture worth keeping</small>
-      </button>
-
-      <button class="object" onclick="openMemory('box')">
-        <span class="emoji">🎁</span>
-        Mystery box
-        <small>Something hidden inside</small>
-      </button>
-
-      <button class="object" onclick="openMemory('letter')">
-        <span class="emoji">✉️</span>
-        Secret letter
-        <small>Open when ready</small>
-      </button>
-    </div>
-
-    <div id="memory" class="memory-card">
-      <div class="small" id="memory-label">A LITTLE SURPRISE</div>
-      <h2 id="memory-title">Hello!</h2>
-      <p id="memory-text"></p>
-      <button onclick="closeMemory()">Close ✕</button>
-    </div>
-
-    <button onclick="showScreen('arcade')">Continue to the arcade →</button>
-    <div class="footer">TAKE YOUR TIME. THERE'S NO RUSH.</div>
+<!-- BEDROOM -->
+<section id="bedroom" class="screen">
+ <div class="stars"></div>
+ <div class="room-wrap">
+  <div class="eyebrow">Room one · A place for our memories</div>
+  <h2 class="room-title">Our little bedroom ♡</h2>
+  <p class="room-subtitle">Look around. Some things have something to tell you.</p>
+  <div class="bedroom">
+   <div class="wall-decor">✦ OUR LITTLE CORNER ✦</div>
+   <div class="window"><span class="moon">☾</span></div>
+   <div class="picture clickable" onclick="openObject('picture')">
+    <img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Our anime couple picture">
+    <span>our favourite picture ♡</span>
+   </div>
+   <div class="bed"></div>
+   <div class="couple">
+    <img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Anime illustration of the two of us">
+   </div>
+   <div class="desk"></div>
+   <div class="envelope clickable" onclick="openObject('letter')" title="Open the letter">💌</div>
+   <div class="teddy clickable" onclick="openObject('teddy')" title="Tap the teddy bear">🧸</div>
+   <div class="object-hint">TAP THE TEDDY · THE ENVELOPE · THE PICTURE</div>
   </div>
+  <div class="room-actions">
+   <button class="btn secondary" onclick="openObject('room')">A little note ♡</button>
+   <br>
+   <button class="door" onclick="showScreen('arcade')">Open the next door →</button>
+  </div>
+ </div>
 </section>
 
 <!-- ARCADE -->
-<section id="arcade" class="screen">
-  <div class="eyebrow">LOCATION 002 · THE ARCADE</div>
-  <h1>Prize machine.</h1>
-  <div class="panel">
-    <div style="font-size:65px;">🕹️</div>
-    <p>One play. One surprise. Pick your prize.</p>
-    <button id="play" onclick="playGame()">PLAY THE MACHINE</button>
-    <div id="prize" class="prize"></div>
-    <p id="prize-note"></p>
+<section id="arcade" class="screen game-room">
+ <div class="stars"></div>
+ <div class="panel">
+  <div class="eyebrow">Room two · Playtime</div>
+  <h1>The little arcade 🎮</h1>
+  <p>Every game has a little surprise.<br>Let's see what you win.</p>
+  <div class="game-grid">
+   <div class="game-card">
+    <strong>🕹️</strong>
+    <b>Mystery claw machine</b>
+    <p class="small">Try your luck and win a prize.</p>
+    <button class="btn" onclick="playClaw()">Play</button>
+   </div>
+   <div class="game-card">
+    <strong>💗</strong>
+    <b>Memory challenge</b>
+    <p class="small">Find the matching pair.</p>
+    <button class="btn" onclick="startMemory()">Play</button>
+   </div>
+   <div class="game-card">
+    <strong>🎁</strong>
+    <b>Surprise machine</b>
+    <p class="small">A little something for you.</p>
+    <button class="btn" onclick="openObject('surprise')">Open</button>
+   </div>
+   <div class="game-card">
+    <strong>⭐</strong>
+    <b>Secret message</b>
+    <p class="small">A message is waiting.</p>
+    <button class="btn" onclick="openObject('secret')">Reveal</button>
+   </div>
   </div>
-  <br>
-  <button onclick="showScreen('final')">Claim your final award →</button>
+  <button class="btn secondary" onclick="showScreen('bedroom')">← Back to the bedroom</button>
+  <button class="btn" onclick="showScreen('gallery')">Continue to the next room →</button>
+ </div>
 </section>
 
-<!-- FINAL SCREEN -->
-<section id="final" class="screen">
-  <div class="eyebrow">ACHIEVEMENT UNLOCKED</div>
-  <h1>One of a kind.</h1>
-  <div class="panel">
-    <div style="font-size:60px;">🏆</div>
-    <h2>The special person award</h2>
-    <p>For being part of this little universe and giving it memories worth keeping.</p>
-    <div class="small">AWARDED TO: TEDDY</div>
-    <hr style="border-color:#4a3b4a;margin:22px 0;">
-    <p>Thank you for being part of my story. I hope this little world reminds you that the smallest moments can mean so much.</p>
-    <div style="color:var(--pink);font-family:'Playfair Display';font-size:23px;">With love, always. ♡</div>
+<!-- MEMORY GALLERY -->
+<section id="gallery" class="screen">
+ <div class="stars"></div>
+ <div class="panel">
+  <div class="eyebrow">Room three · Little moments</div>
+  <h1>The memory gallery ✨</h1>
+  <p>Some moments deserve their own little place.</p>
+  <div class="gallery-grid">
+   <div class="memory-card"><button onclick="openObject('memory1')"><span class="symbol">🌷</span><b>A little beginning</b><p class="small">Tap to reveal</p></button></div>
+   <div class="memory-card"><button onclick="openObject('memory2')"><span class="symbol">🌙</span><b>A favourite feeling</b><p class="small">Tap to reveal</p></button></div>
+   <div class="memory-card"><button onclick="openObject('memory3')"><span class="symbol">☁️</span><b>A silly moment</b><p class="small">Tap to reveal</p></button></div>
+   <div class="memory-card"><button onclick="openObject('memory4')"><span class="symbol">💌</span><b>Something to remember</b><p class="small">Tap to reveal</p></button></div>
   </div>
-  <p class="footer">END OF LEVEL · BEGINNING OF MORE MEMORIES</p>
-  <button onclick="showScreen('room')">Explore again ↺</button>
+  <button class="btn secondary" onclick="showScreen('arcade')">← Back to the arcade</button>
+  <button class="btn" onclick="showScreen('final')">Enter the final room →</button>
+ </div>
 </section>
+
+<!-- FINAL ROOM -->
+<section id="final" class="screen">
+ <div class="stars"></div>
+ <div class="panel">
+  <div class="eyebrow">The final room</div>
+  <div style="font-size:65px;margin:15px">🏆</div>
+  <h1>You did it!</h1>
+  <h2 style="color:var(--gold)">The world's favourite person</h2>
+  <p>You made it through every little room,<br>found every surprise and reached the end.</p>
+  <p>But the best part was never the games or the prizes.<br>It was having a reason to make this little world.</p>
+  <button class="btn" onclick="celebrate()">Reveal your award ✨</button>
+  <div id="award" style="display:none">
+   <div class="prize">🏅</div>
+   <h2>Officially loved & appreciated</h2>
+   <p>Thank you for being part of my story.<br>Here's to all the memories we've made<br>and all the ones still waiting for us.</p>
+   <div class="eyebrow">29 · 12 · 2025</div>
+  </div>
+  <button class="btn secondary" onclick="showScreen('bedroom')">Visit our world again ↺</button>
+ </div>
+</section>
+
+<!-- POP-UP WINDOW -->
+<div class="modal" id="modal" onclick="closeOutside(event)">
+ <div class="modal-box">
+  <div class="eyebrow" style="color:#9a627d">A little surprise for you</div>
+  <div id="modal-content"></div>
+  <button class="btn" onclick="closeModal()">Close ♡</button>
+ </div>
+</div>
 
 <script>
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
+const PASSWORD = "29 december 2025";
 
-function unlock() {
-  const password = document.getElementById('password').value.trim().toLowerCase();
+/* PERSONALISE THESE MESSAGES WHEN YOU ARE READY */
+const LETTER_TEXT = "[Your anniversary letter will go here. Replace this with your own words when you are ready.]";
 
-  if(password === 'teddy') {
-    document.getElementById('error').style.display = 'none';
-    showScreen('intro');
-  } else {
-    document.getElementById('error').style.display = 'block';
-  }
-}
-
-document.getElementById('password').addEventListener('keydown', function(event) {
-  if(event.key === 'Enter') unlock();
-});
-
-const memories = {
-  bear: {
-    label:'THE TEDDY BEAR',
-    title:'A little reminder.',
-    text:'Some people make ordinary days feel a little more special. This bear is here to remind you of that. 🧸'
-  },
-  wall: {
-    label:'MEMORY WALL',
-    title:'A picture, a thousand memories.',
-    text:'This is one little snapshot of our story. A reminder that moments do not have to be perfect to be worth keeping. ♡'
-  },
-  box: {
-    label:'MYSTERY BOX',
-    title:'Surprise!',
-    text:'You found a hidden little gift! 🎁 Your prize is unlimited virtual hugs, smiles and appreciation.'
-  },
-  letter: {
-    label:'SECRET LETTER',
-    title:'A note for you.',
-    text:'I made this little world because I wanted to create something different. Something you could explore, click and keep as a memory. I hope you enjoy every little corner of it. ♡'
-  }
+const messages = {
+ teddy: {
+  title:"A little teddy for you 🧸",
+  text:"If this little teddy could speak, it would remind you how loved and appreciated you are. Consider it a tiny reminder that someone is always thinking of you. ♡"
+ },
+ picture: {
+  title:"A picture worth keeping ♡",
+  image:"CD925C25-9AB9-4C28-B901-BE9AE603890F.png",
+  text:"One little picture, holding a whole lot of meaning. I'm glad this moment is part of our story."
+ },
+ letter: {
+  title:"A letter, just for you 💌",
+  text:LETTER_TEXT
+ },
+ room: {
+  title:"Before you leave this room",
+  text:"Take a little look around. Every object here was placed with a reason. I hope you feel special in this little corner of our world."
+ },
+ surprise: {
+  title:"A surprise just for you 🎁",
+  text:"Your prize is a reminder that you deserve to be celebrated, appreciated and reminded of the good you bring into the world."
+ },
+ secret: {
+  title:"A little secret ✨",
+  text:"Here's your secret message: you are appreciated more than a little pop-up window could ever explain. ♡"
+ },
+ memory1: {
+  title:"A little beginning 🌷",
+  text:"[Add a memory about how your story began here.]"
+ },
+ memory2: {
+  title:"A favourite feeling 🌙",
+  text:"[Add a favourite memory here.]"
+ },
+ memory3: {
+  title:"A silly moment ☁️",
+  text:"[Add a funny moment you shared here.]"
+ },
+ memory4: {
+  title:"Something to remember 💌",
+  text:"[Add another special message here.]"
+ }
 };
 
-function openMemory(type) {
-  const item = memories[type];
-  document.getElementById('memory-label').textContent = item.label;
-  document.getElementById('memory-title').textContent = item.title;
-  document.getElementById('memory-text').textContent = item.text;
-  document.getElementById('memory').classList.add('show');
-  document.getElementById('memory').scrollIntoView({behavior:'smooth',block:'center'});
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
 }
-
-function closeMemory() {
-  document.getElementById('memory').classList.remove('show');
+function unlock(){
+ const entered=document.getElementById("password").value.trim().toLowerCase();
+ if(entered===PASSWORD){
+  document.getElementById("error").textContent="";
+  showScreen("intro");
+ }else{
+  document.getElementById("error").textContent="Not quite! Think of the date our story began. ♡";
+ }
 }
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
+function openObject(key){
+ const item=messages[key];
+ if(!item)return;
+ let html="<h2>"+item.title+"</h2>";
+ if(item.image)html+='<img src="'+item.image+'" alt="Our couple picture">';
+ html+='<p class="letter-space">'+item.text+"</p>";
+ document.getElementById("modal-content").innerHTML=html;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function closeOutside(e){if(e.target.id==="modal")closeModal()}
 
-const prizes = [
-  ['🌟','A pocketful of stars','Because you deserve a little sparkle.'],
-  ['💌','A golden letter','A little reminder that you are appreciated.'],
-  ['🧸','A teddy token','Redeemable for one extra-special smile.'],
-  ['🎮','Player of the day','Achievement unlocked: being you.'],
-  ['🍰','A virtual treat','Sweetness delivered successfully.']
+const prizes=[
+ ["💗","A pocket full of love"],
+ ["🌷","A bouquet of appreciation"],
+ ["⭐","A star for being special"],
+ ["🍫","An imaginary chocolate treat"],
+ ["💌","A tiny love note"],
+ ["🧸","A teddy bear hug"]
 ];
-
-function playGame() {
-  const button = document.getElementById('play');
-  button.disabled = true;
-  button.textContent = 'MACHINE PLAYED ✓';
-
-  const prize = prizes[Math.floor(Math.random() * prizes.length)];
-  document.getElementById('prize').textContent = prize[0] + ' ' + prize[1];
-  document.getElementById('prize-note').textContent = prize[2];
+function playClaw(){
+ const prize=prizes[Math.floor(Math.random()*prizes.length)];
+ document.getElementById("modal-content").innerHTML=
+  "<h2>Your claw-machine prize!</h2><div class='prize'>"+prize[0]+"</div><h2>"+prize[1]+"</h2><p>You won! Take this little surprise with you. ♡</p>";
+ document.getElementById("modal").classList.add("show");
+}
+let memoryCards=["💗","🌷","⭐","🌙","💗","🌷","⭐","🌙"];
+let flipped=[],matched=[];
+function startMemory(){
+ flipped=[];matched=[];
+ const shuffled=[...memoryCards].sort(()=>Math.random()-.5);
+ let html="<h2>Find the matching pairs 💗</h2><p>Tap two cards at a time.</p>";
+ html+='<div id="memory-board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
+ shuffled.forEach((symbol,i)=>{
+  html+='<button class="btn secondary" id="card'+i+'" style="font-size:25px;padding:18px 5px" onclick="flipCard('+i+',\''+symbol+'\')">?</button>';
+ });
+ html+="</div><p id='memory-status' class='small'>Find all four pairs!</p>";
+ document.getElementById("modal-content").innerHTML=html;
+ document.getElementById("modal").classList.add("show");
+ window.memoryShuffled=shuffled;
+}
+function flipCard(i,symbol){
+ if(flipped.length>=2||matched.includes(i)||flipped.some(c=>c.i===i))return;
+ document.getElementById("card"+i).textContent=symbol;
+ flipped.push({i,symbol});
+ if(flipped.length===2){
+  if(flipped[0].symbol===flipped[1].symbol){
+   matched.push(flipped[0].i,flipped[1].i);
+   flipped=[];
+   document.getElementById("memory-status").textContent="A match! ✨";
+   if(matched.length===8){
+    document.getElementById("memory-status").textContent="You found every pair! You did it! ♡";
+   }
+  }else{
+   const pair=[...flipped];flipped=[];
+   setTimeout(()=>{
+    pair.forEach(c=>{
+     const button=document.getElementById("card"+c.i);
+     if(button)button.textContent="?";
+    });
+   },850);
+  }
+ }
+}
+function celebrate(){
+ document.getElementById("award").style.display="block";
+ for(let i=0;i<85;i++){
+  const piece=document.createElement("div");
+  piece.className="confetti";
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.background=["#e9b6c8","#e8c98e","#fff1df","#9d7da9"][i%4];
+  piece.style.animationDelay=Math.random()*1.2+"s";
+  piece.style.transform="rotate("+Math.random()*360+"deg)";
+  document.body.appendChild(piece);
+  setTimeout(()=>piece.remove(),5000);
+ }
 }
 </script>
 </body>
