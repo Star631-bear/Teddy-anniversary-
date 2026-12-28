@@ -4,824 +4,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f9dce8">
+<meta name="theme-color" content="#f8dce8">
 <title>One Year of Us ♡</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-:root {
-  --pink:#f4b9ce;
-  --rose:#d8799d;
-  --deep:#8e4968;
-  --cream:#fff8f4;
-  --ink:#543b49;
-  --lav:#e9def7;
+:root{
+  --pink:#edb4ca;
+  --rose:#c87599;
+  --dark:#81506b;
+  --cream:#fff8f3;
+  --ink:#594151;
+  --lav:#e8def5;
 }
-
-* { box-sizing:border-box; }
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
-  min-height:100vh;
   font-family:'DM Sans',sans-serif;
   color:var(--ink);
-  background:linear-gradient(145deg,#fff4f7,#f4e9fa,#fff5ed);
-  overflow-x:hidden;
+  background:linear-gradient(140deg,#fff0f5,#eee5f8,#fff5ed);
 }
-
-button,input { font:inherit; }
-
-button {
+button,input{font:inherit}
+button{
   border:0;
-  cursor:pointer;
+  padding:12px 18px;
+  border-radius:17px;
+  background:white;
   color:var(--ink);
-  background:#fff;
-  border-radius:18px;
-  padding:12px 19px;
   font-weight:700;
-  box-shadow:0 5px 15px #9e63851c;
-  transition:transform .2s,box-shadow .2s;
+  cursor:pointer;
+  box-shadow:0 5px 15px #76506b20;
+  transition:.2s;
 }
-
-button:hover { transform:translateY(-2px); }
-button:active { transform:scale(.97); }
-
-h1,h2,h3,p { margin-top:0; }
-h1,h2 { font-family:'Playfair Display',serif; }
-
-.screen {
-  display:none;
-  min-height:100vh;
-  padding:28px 18px 45px;
-  animation:fadeIn .65s ease;
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(120deg,#e6a1bd,#bd78a0);color:white}
+.soft{background:#fff0f5}
+h1,h2,h3{font-family:'Playfair Display',serif}
+p{line-height:1.65}
+.screen{display:none;min-height:100vh;padding:25px 16px 45px}
+.screen.active{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.eyebrow{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700}
+.panel{
+  width:min(100%,800px);
+  margin:15px auto;
+  padding:24px;
+  border-radius:27px;
+  background:#ffffffdf;
+  box-shadow:0 12px 35px #76506b18;
 }
-
-.screen.active { display:block; }
-
-@keyframes fadeIn {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.center {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-.panel {
-  width:min(100%,760px);
-  margin:0 auto;
-  padding:25px;
-  border:1px solid #ffffffbd;
-  border-radius:28px;
-  background:#ffffffd9;
-  box-shadow:0 15px 45px #80536c18;
-}
-
-.eyebrow {
-  color:var(--rose);
-  font-size:.78rem;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  font-weight:700;
-}
-
-.primary {
-  background:linear-gradient(120deg,#e99bb9,#c985b2);
-  color:white;
-}
-
-.soft { background:#fff0f5; }
-.small { font-size:.85rem;padding:9px 13px; }
-
-.muted { color:#987d8b; }
-.hidden { display:none!important; }
-
-.topbar {
+.muted{color:#967d8b}
+.hidden{display:none!important}
+.topbar{
+  width:min(100%,950px);
+  margin:0 auto 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  width:min(100%,1000px);
-  margin:0 auto 18px;
 }
-
-.coin {
-  background:#fff;
-  border-radius:30px;
-  padding:10px 15px;
-  font-weight:700;
-  box-shadow:0 4px 15px #9e63851c;
-}
+.coins{background:white;border-radius:25px;padding:10px 15px;font-weight:700}
 
 /* WELCOME */
-
-#welcome {
-  background:
-    radial-gradient(circle at 10% 15%,#ffffffa8 0 3px,transparent 4px),
-    radial-gradient(circle at 90% 30%,#ffffffb5 0 4px,transparent 5px),
-    linear-gradient(145deg,#f9dce8,#e9def7 55%,#fff0e8);
-}
-
-.welcome-card {
-  width:min(100%,720px);
+#welcome{background:linear-gradient(145deg,#f8dce8,#e8def5 60%,#fff0e8)}
+.welcome-card{
+  width:min(100%,700px);
   padding:30px 22px;
+  background:#ffffffc9;
   border-radius:35px;
-  background:#ffffffb8;
-  box-shadow:0 20px 60px #8c58741c;
+  box-shadow:0 20px 60px #81506b22;
 }
-
-.welcome-art {
+.welcome-art{
   width:min(100%,390px);
   max-height:300px;
   object-fit:contain;
   border-radius:25px;
-  filter:drop-shadow(0 12px 15px #8e49682b);
   animation:float 4s ease-in-out infinite;
 }
-
-@keyframes float {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-9px)}
-}
-
-.welcome-card h1 {
-  font-size:clamp(2rem,7vw,3.4rem);
-  margin:20px 0 10px;
-  color:#9a5577;
-}
-
-.heart {
-  display:inline-block;
-  color:#d9799e;
-  animation:heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-  50% {transform:scale(1.2)}
-}
+.welcome-card h1{font-size:clamp(2.1rem,8vw,3.5rem);color:#995875;margin:17px 0 8px}
+.heart{color:#d77b9f;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes float{50%{transform:translateY(-8px)}}
 
 /* PASSWORD */
-
-#password {
-  background:linear-gradient(145deg,#fce4ec,#eee4fa);
+#password{background:linear-gradient(145deg,#f9e0e9,#ece2f8)}
+.password-box{width:min(100%,420px);padding:30px 23px;border-radius:30px;background:#ffffffdf;text-align:center}
+.password-box input{
+  width:100%;padding:14px;border:1px solid #e7bfd0;border-radius:14px;
+  margin:12px 0;text-align:center;outline:none;color:var(--ink)
 }
+.error{color:#bd557a;min-height:22px}
 
-.password-box {
-  width:min(100%,430px);
-  padding:32px 24px;
-  border-radius:30px;
-  background:#ffffffdc;
-  text-align:center;
+/* FULL BODY CHARACTERS */
+.character{
+  width:150px;
+  height:260px;
+  overflow:visible;
+  filter:drop-shadow(0 5px 5px #60405222);
 }
-
-.password-box input {
-  width:100%;
-  padding:15px;
-  border:1px solid #e8c6d6;
-  border-radius:15px;
-  margin:12px 0;
-  text-align:center;
-  outline:none;
-  color:var(--ink);
+.character .body{
+  transform-origin:100px 170px;
+  animation:breathe 2.5s ease-in-out infinite;
 }
-
-.error { color:#bd557a;min-height:22px;font-size:.9rem; }
+@keyframes breathe{50%{transform:translateY(-3px)}}
+.character .hair{stroke:#30212c;stroke-width:3}
+.character .skin{stroke:#57362f;stroke-width:2}
+.character .clothes{stroke:#69475b;stroke-width:2}
+.character .eye{fill:#30202b}
+.character .shoe{fill:#453441}
+.character .accessory{stroke:#e9b4c8;stroke-width:3;fill:none}
 
 /* BEDROOM */
-
-#bedroom {
-  background:linear-gradient(#f8e7ee,#f6dfe7 62%,#d8b7ad 62%);
-}
-
-.room-wrap {
-  width:min(100%,1000px);
-  margin:auto;
-}
-
-.room-heading {
-  text-align:center;
-  padding:5px 0 14px;
-}
-
-.room {
+#bedroom{background:linear-gradient(#f8e4eb,#f6dfe7 68%,#c69a8e 68%)}
+.room-wrap{width:min(100%,1000px);margin:auto}
+.room-heading{text-align:center}
+.room{
   position:relative;
-  height:490px;
+  height:510px;
   overflow:hidden;
-  border:8px solid #fff9f6;
+  border:8px solid #fff8f2;
   border-radius:25px;
-  background:linear-gradient(#f5dfe5 0 68%,#c99f91 68%);
-  box-shadow:0 15px 40px #70475c26;
+  background:linear-gradient(#f6e1e8 0 68%,#c79b8e 68%);
+  box-shadow:0 15px 40px #70475c25;
 }
-
-.wallpaper {
-  position:absolute;
-  inset:0 0 32%;
+.wall{
+  position:absolute;inset:0 0 32%;
   background:
-    radial-gradient(circle,#ffffff80 1px,transparent 2px) 0 0/35px 35px,
-    linear-gradient(90deg,#f5dce5,#f9e9e9,#f5dce5);
+    radial-gradient(circle,#ffffff88 1px,transparent 2px) 0 0/32px 32px,
+    linear-gradient(90deg,#f3d9e3,#fae9e9,#f3d9e3);
 }
-
-.floor {
-  position:absolute;
-  bottom:0;
-  height:32%;
-  width:100%;
-  background:repeating-linear-gradient(90deg,#c99f91 0 80px,#c09285 81px 83px);
+.floor{
+  position:absolute;bottom:0;height:32%;width:100%;
+  background:repeating-linear-gradient(90deg,#c99e91 0 75px,#bd9084 76px 78px);
 }
-
-.window {
-  position:absolute;
-  top:38px;
-  left:7%;
-  width:27%;
-  height:185px;
-  background:linear-gradient(#b8d6e5,#f8d8e0);
-  border:9px solid #fff7f2;
-  border-radius:8px;
-  box-shadow:0 4px 10px #9a61701c;
+.window{
+  position:absolute;left:7%;top:35px;width:28%;height:190px;
+  border:9px solid #fff7f1;background:linear-gradient(#b9d8e8,#f8dce7);
+  box-shadow:0 5px 10px #87576a20;
 }
-
-.window:before {
-  content:"";
-  position:absolute;
-  left:49%;
-  top:0;
-  height:100%;
-  width:5px;
-  background:#fff7f2;
-}
-
-.window:after {
-  content:"";
-  position:absolute;
-  top:50%;
-  left:0;
-  width:100%;
-  height:5px;
-  background:#fff7f2;
-}
-
-.curtain {
-  position:absolute;
-  top:-5px;
-  width:24px;
-  height:205px;
-  background:linear-gradient(90deg,#d88eaa,#f0b9ca);
+.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#fff7f1}
+.window:after{content:"";position:absolute;top:49%;height:5px;width:100%;background:#fff7f1}
+.curtain{
+  position:absolute;top:-4px;height:210px;width:25px;
+  background:linear-gradient(90deg,#d98fac,#f1c0d0);
   border-radius:0 0 40% 40%;
 }
-
-.curtain.left {left:-15px}
-.curtain.right {right:-15px}
-
-.desk {
-  position:absolute;
-  left:5%;
-  bottom:22%;
-  width:34%;
-  height:15px;
-  background:#a86f60;
-  border-radius:5px;
+.curtain.l{left:-14px}.curtain.r{right:-14px}
+.bed{
+  position:absolute;right:5%;bottom:18%;width:44%;height:125px;
+  background:#fff9f3;border-radius:20px 20px 8px 8px;
+  box-shadow:0 8px #a87a79;
 }
-
-.desk:before,.desk:after {
-  content:"";
-  position:absolute;
-  top:13px;
-  height:65px;
-  width:9px;
-  background:#956257;
+.bed:before{
+  content:"";position:absolute;top:-18px;left:-8px;right:-8px;height:28px;
+  background:#b98b85;border-radius:12px;
 }
-.desk:before {left:12px}
-.desk:after {right:12px}
-
-.lamp {
-  position:absolute;
-  left:13%;
-  bottom:calc(22% + 15px);
-  width:45px;
-  height:48px;
+.bed:after{
+  content:"";position:absolute;top:15px;left:14px;width:72px;height:42px;
+  background:#e8c1d1;border-radius:12px;box-shadow:88px 0 #e8c1d1;
 }
-.lamp:before {
-  content:"";
-  position:absolute;
-  left:10px;
-  top:0;
-  width:27px;
-  height:23px;
-  background:#f4c978;
-  border-radius:50% 50% 5px 5px;
+.desk{
+  position:absolute;left:5%;bottom:22%;width:34%;height:15px;
+  background:#a87565;border-radius:5px;
 }
-.lamp:after {
-  content:"";
-  position:absolute;
-  left:21px;
-  top:22px;
-  height:25px;
-  width:5px;
-  background:#9c7466;
+.desk:before,.desk:after{
+  content:"";position:absolute;top:13px;width:9px;height:70px;background:#95675c;
 }
-
-.bed {
-  position:absolute;
-  right:5%;
-  bottom:18%;
-  width:43%;
-  height:125px;
-  background:#fff8f2;
-  border-radius:20px 20px 7px 7px;
-  box-shadow:0 8px 0 #a97b79;
+.desk:before{left:12px}.desk:after{right:12px}
+.rug{
+  position:absolute;left:34%;bottom:5%;width:38%;height:45px;
+  background:#e9c6d4;border:5px solid #f8e0e8;border-radius:50%;
 }
-
-.bed:before {
-  content:"";
-  position:absolute;
-  left:-10px;
-  right:-10px;
-  top:-17px;
-  height:28px;
-  background:#b98783;
-  border-radius:12px;
-}
-
-.bed:after {
-  content:"";
-  position:absolute;
-  left:13px;
-  top:13px;
-  width:75px;
-  height:42px;
-  background:#e7bfd0;
-  border-radius:13px;
-  box-shadow:90px 0 #e7bfd0;
-}
-
-.rug {
-  position:absolute;
-  bottom:5%;
-  left:35%;
-  width:35%;
-  height:40px;
-  border-radius:50%;
-  background:#e9c3d0;
-  border:5px solid #f4dbe4;
-}
-
-.plant {
-  position:absolute;
-  right:3%;
-  bottom:29%;
-  font-size:38px;
-}
-
-.wall-frame {
-  position:absolute;
-  top:35px;
-  right:23%;
-  width:92px;
-  height:105px;
-  padding:6px;
-  background:#fff9f0;
-  border:5px solid #bd8c83;
-  transform:rotate(3deg);
+.plant{position:absolute;right:2%;bottom:30%;font-size:40px}
+.wallphoto{
+  position:absolute;right:21%;top:34px;width:95px;height:110px;
+  border:6px solid #fff7ec;background:white;padding:4px;transform:rotate(3deg);z-index:3;
   cursor:pointer;
-  z-index:4;
 }
-
-.wall-frame img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.room-item {
-  position:absolute;
-  z-index:8;
-  cursor:pointer;
-  border:0;
-  padding:0;
-  background:transparent;
-  box-shadow:none;
-  animation:float 3.5s ease-in-out infinite;
-}
-
-.room-item:hover {transform:scale(1.08)}
-
-.teddy-item {
-  bottom:8%;
-  left:11%;
-  font-size:48px;
-}
-
-.envelope-item {
-  bottom:25%;
-  left:21%;
-  font-size:39px;
-}
-
-.room-character {
-  position:absolute;
-  bottom:8%;
-  width:105px;
-  height:180px;
-  object-fit:contain;
-  object-position:bottom;
-  z-index:7;
-  filter:drop-shadow(0 5px 4px #67465b33);
+.wallphoto img{width:100%;height:100%;object-fit:cover}
+.room-character{
+  position:absolute;bottom:7%;width:145px;height:255px;z-index:5;
   animation:characterBob 3s ease-in-out infinite;
-  cursor:pointer;
 }
-
-.room-character.one {left:38%}
-.room-character.two {left:56%;animation-delay:.7s}
-
-@keyframes characterBob {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-5px)}
+.room-character.a{left:35%}
+.room-character.b{left:55%;animation-delay:.6s}
+@keyframes characterBob{50%{transform:translateY(-6px)}}
+.room-object{
+  position:absolute;z-index:8;background:transparent;box-shadow:none;padding:0;
+  animation:float 3s ease-in-out infinite;
 }
+.teddy-object{left:9%;bottom:8%;font-size:49px}
+.letter-object{left:21%;bottom:25%;font-size:39px}
+.room-hint{text-align:center;color:#906d7e;font-size:.9rem}
+.room-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:15px}
 
-.room-hint {
-  text-align:center;
-  margin:12px auto;
-  color:#906d7e;
-  font-size:.9rem;
+/* MODALS */
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#39233388;align-items:center;justify-content:center;padding:18px;
 }
-
-.room-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:center;
-  margin-top:17px;
+.modal.show{display:flex}
+.modal-card{
+  width:min(100%,460px);max-height:85vh;overflow:auto;
+  background:#fffaf7;border-radius:25px;padding:25px;text-align:center;
 }
+.modal-card h2{color:#a35e7e}
 
-/* POPUP */
-
-.modal {
-  position:fixed;
-  inset:0;
-  background:#39233380;
-  z-index:50;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+/* WALKING */
+#travel{
+  display:none;position:fixed;inset:0;z-index:80;
+  background:linear-gradient(#f8e2eb,#e7d9f4);overflow:hidden;
 }
-
-.modal.show {display:flex}
-
-.modal-card {
-  width:min(100%,450px);
-  max-height:85vh;
-  overflow:auto;
-  background:#fffaf8;
-  border-radius:27px;
-  padding:25px;
-  text-align:center;
-  box-shadow:0 20px 60px #0002;
-  animation:fadeIn .3s ease;
+#travel.show{display:block}
+.travel-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.travel-door{
+  width:160px;height:280px;border:10px solid #fff5ef;
+  border-radius:80px 80px 0 0;background:linear-gradient(90deg,#d7a0b4,#f1c8d5);
 }
-
-.modal-card h2 {color:#a35e7e}
-
-/* WALKING TRANSITION */
-
-#travel {
-  position:fixed;
-  inset:0;
-  z-index:80;
-  background:linear-gradient(#f9e1ec,#e7d9f4);
-  display:none;
-  overflow:hidden;
+.walkers{
+  position:absolute;bottom:13%;display:flex;gap:5px;
+  animation:walkAcross 2s ease-in-out forwards;
 }
-
-#travel.show {display:block}
-
-.travel-scene {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-}
-
-.travel-door {
-  width:150px;
-  height:280px;
-  border:10px solid #fff5f0;
-  border-radius:75px 75px 0 0;
-  background:linear-gradient(90deg,#d7a0b4,#f1c8d5);
-  box-shadow:0 10px 35px #70475c2a;
-}
-
-.walkers {
-  position:absolute;
-  bottom:15%;
-  display:flex;
-  gap:15px;
-  animation:walkAcross 2.2s ease-in-out forwards;
-}
-
-.walkers img {
-  height:150px;
-  width:95px;
-  object-fit:contain;
-  animation:step .25s infinite alternate;
-}
-
-.walkers img:nth-child(2) {animation-delay:.12s}
-
-@keyframes walkAcross {
-  from {transform:translateX(-160px)}
-  to {transform:translateX(160px)}
-}
-@keyframes step {
-  to {transform:translateY(-7px) rotate(2deg)}
-}
+.walkers svg{width:115px;height:200px;animation:step .25s infinite alternate}
+.walkers svg:nth-child(2){animation-delay:.12s}
+@keyframes walkAcross{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
+@keyframes step{to{transform:translateY(-6px) rotate(2deg)}}
 
 /* ARCADE */
-
-#arcade {
-  background:linear-gradient(145deg,#eadcf6,#fce4ec);
+#arcade{background:linear-gradient(145deg,#eadcf6,#fce4ec)}
+.arcade-grid{
+  width:min(100%,900px);margin:20px auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;
 }
-
-.arcade-grid {
-  width:min(100%,900px);
-  margin:20px auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:16px;
-}
-
-.game-card {
-  background:#ffffffdf;
-  border-radius:25px;
-  padding:20px;
-  text-align:center;
-  box-shadow:0 10px 30px #68455e17;
-}
-
-.game-card .emoji {font-size:48px}
+.game-card{background:#ffffffdf;border-radius:24px;padding:20px;text-align:center}
+.game-card .emoji{font-size:45px}
 
 /* CLAW MACHINE */
-
-.claw-machine {
-  position:relative;
-  width:min(100%,390px);
-  height:350px;
-  margin:18px auto;
-  border:9px solid #b982a2;
-  border-radius:20px;
-  background:linear-gradient(#d8e9f2,#f9e8f0);
-  overflow:hidden;
+.claw-machine{
+  position:relative;width:min(100%,390px);height:345px;margin:20px auto;
+  border:9px solid #b982a2;border-radius:20px;
+  background:linear-gradient(#d8e9f2,#f9e8f0);overflow:hidden;
 }
-
-.machine-top {
-  height:35px;
-  background:#c98eac;
+.machine-top{height:34px;background:#c98eac}
+.machine-rail{position:absolute;top:40px;left:8%;right:8%;height:6px;background:#a77a9b}
+.claw{
+  position:absolute;top:45px;left:50%;width:38px;height:45px;
+  transform:translateX(-50%);z-index:5;transition:left .35s,top .65s;
 }
-
-.machine-rail {
-  position:absolute;
-  top:40px;
-  left:8%;
-  right:8%;
-  height:6px;
-  background:#a77a9b;
+.claw:before{content:"";position:absolute;left:16px;top:0;height:27px;width:6px;background:#6d617d}
+.claw:after{
+  content:"";position:absolute;left:5px;top:23px;width:27px;height:18px;
+  border-left:5px solid #6d617d;border-right:5px solid #6d617d;
+  border-bottom:5px solid #6d617d;border-radius:0 0 15px 15px;
 }
-
-.claw {
-  position:absolute;
-  top:45px;
-  left:50%;
-  width:38px;
-  height:45px;
-  transform:translateX(-50%);
-  z-index:5;
-  transition:left .35s,top .65s;
-}
-
-.claw:before {
-  content:"";
-  position:absolute;
-  left:16px;
-  top:0;
-  height:27px;
-  width:6px;
-  background:#6d617d;
-}
-
-.claw:after {
-  content:"";
-  position:absolute;
-  left:5px;
-  top:23px;
-  width:27px;
-  height:18px;
-  border-left:5px solid #6d617d;
-  border-right:5px solid #6d617d;
-  border-bottom:5px solid #6d617d;
-  border-radius:0 0 15px 15px;
-}
-
-.prize-area {
-  position:absolute;
-  bottom:20px;
-  left:5%;
-  right:5%;
-  height:105px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-around;
+.prize-area{
+  position:absolute;bottom:20px;left:5%;right:5%;height:105px;
+  display:flex;align-items:flex-end;justify-content:space-around;
   border-bottom:9px solid #bd8ba6;
 }
-
-.prize {
-  font-size:39px;
-  transition:transform .7s,opacity .7s;
-}
-.prize.grabbed {
-  transform:translateY(-180px) scale(.7);
-  opacity:.15;
-}
-
-.machine-controls {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-}
+.prize{font-size:38px;transition:.7s}
+.prize.grabbed{transform:translateY(-170px) scale(.6);opacity:.1}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 
 /* QUIZ */
+.answer-list{display:grid;gap:10px;margin-top:15px}
+.answer-list button{background:#fff0f5}
+.quiz-question{font-weight:700;font-size:1.2rem;margin:18px 0}
 
-.quiz-question {
-  font-size:1.2rem;
-  font-weight:700;
-  margin:15px 0;
+/* MEMORY */
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:8px;width:min(100%,430px);margin:20px auto;
 }
-
-.answer-list {
-  display:grid;
-  gap:10px;
+.memory-card{
+  aspect-ratio:1;padding:0;font-size:clamp(1.4rem,6vw,2.2rem);
+  background:#f6dce8;border:2px solid white;border-radius:14px;
 }
-
-.answer-list button {background:#fff0f5}
-
-/* MEMORY GAME */
-
-.memory-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  width:min(100%,430px);
-  margin:20px auto;
-}
-
-.memory-card {
-  aspect-ratio:1;
-  font-size:clamp(1.4rem,6vw,2.2rem);
-  padding:0;
-  background:#f7dce8;
-  border:2px solid #fff;
-  border-radius:15px;
-}
-
-.memory-card.open,.memory-card.matched {
-  background:#fff;
-}
+.memory-card.open,.memory-card.matched{background:white}
 
 /* GALLERY */
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:17px;
-  margin-top:20px;
+.gallery{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:20px;
 }
-
-.gallery-card {
-  background:#fff;
-  border-radius:20px;
-  padding:12px;
-  box-shadow:0 8px 25px #6d435c16;
-}
-
-.gallery-card img {
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  border-radius:14px;
-}
-
-.gallery-card p {
-  margin:12px 4px 5px;
-  line-height:1.5;
-  font-size:.92rem;
-}
+.gallery-card{background:white;padding:12px;border-radius:20px}
+.gallery-card img{width:100%;height:230px;object-fit:cover;border-radius:14px}
+.gallery-card p{font-size:.9rem;margin:12px 4px}
 
 /* AWARD */
-
-#award {
-  background:radial-gradient(circle at top,#fff,#f8dce9 65%,#e9dafa);
-  overflow:hidden;
+#award{background:radial-gradient(circle at top,#fff,#f8dce9 65%,#e9dafa)}
+.award-card{
+  width:min(100%,650px);margin:auto;padding:28px 20px;
+  border:5px double #d6a1b8;border-radius:30px;
+  background:#fffaf4e8;text-align:center;box-shadow:0 15px 50px #80536c24;
 }
-
-.award-card {
-  width:min(100%,650px);
-  margin:auto;
-  padding:28px 20px;
-  border:5px double #d6a1b8;
-  border-radius:30px;
-  background:#fffaf4e8;
-  text-align:center;
-  box-shadow:0 15px 50px #80536c24;
-  position:relative;
-  z-index:2;
+.award-photo{
+  width:230px;height:230px;max-width:75%;object-fit:cover;
+  border-radius:50%;border:7px solid #f0c5d6;
 }
-
-.award-photo {
-  width:min(100%,240px);
-  height:240px;
-  object-fit:cover;
-  border-radius:50%;
-  border:7px solid #f0c5d6;
-  box-shadow:0 8px 25px #8e49682b;
-}
-
-.award-card h1 {
-  color:#a45479;
-  font-size:clamp(2rem,7vw,3.3rem);
-  margin:17px 0 8px;
-}
-
-.award-card h2 {
-  color:#9a6683;
-  font-size:1.25rem;
-}
-
-.dancers {
-  display:flex;
-  justify-content:center;
-  gap:15px;
-  margin:15px auto;
-}
-
-.dancers img {
-  height:145px;
-  max-width:43%;
-  object-fit:contain;
-  animation:dance .5s infinite alternate;
-}
-
-.dancers img:nth-child(2) {animation-delay:.25s}
-
-@keyframes dance {
-  from {transform:rotate(-7deg) translateY(0)}
-  to {transform:rotate(7deg) translateY(-10px)}
-}
-
-.confetti {
-  position:fixed;
-  top:-15px;
-  width:9px;
-  height:14px;
-  z-index:100;
+.award-card h1{font-size:clamp(2.1rem,7vw,3.4rem);color:#a45479}
+.dancers{display:flex;justify-content:center;gap:12px}
+.dancers svg{width:130px;height:220px;animation:dance .5s infinite alternate}
+.dancers svg:nth-child(2){animation-delay:.25s}
+@keyframes dance{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-9px)}}
+.confetti{
+  position:fixed;top:-15px;z-index:100;pointer-events:none;
   animation:fall 3.5s linear forwards;
-  pointer-events:none;
 }
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+footer{text-align:center;color:#a07f91;font-size:.8rem;padding:25px}
 
-@keyframes fall {
-  to {transform:translateY(110vh) rotate(700deg);opacity:0}
-}
-
-footer {
-  text-align:center;
-  color:#a07f91;
-  font-size:.8rem;
-  padding:25px 10px;
-}
-
-@media(max-width:500px) {
-  .room {height:430px}
-  .room-character {width:82px;height:155px}
-  .room-character.one {left:38%}
-  .room-character.two {left:58%}
-  .bed {width:46%;right:3%}
-  .window {height:150px}
-  .wall-frame {right:20%;width:70px;height:85px}
-  .memory-grid {gap:6px}
-  .panel {padding:20px 15px}
+@media(max-width:520px){
+  .room{height:440px}
+  .room-character{width:110px;height:205px}
+  .room-character.a{left:34%}
+  .room-character.b{left:55%}
+  .bed{width:46%;right:3%}
+  .window{height:150px}
+  .wallphoto{width:72px;height:88px}
+  .panel{padding:19px 15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME -->
 <section id="welcome" class="screen active center">
   <div class="welcome-card">
     <div class="eyebrow">A little world made for you</div>
@@ -829,11 +338,9 @@ footer {
     <h1>Welcome Teddy <span class="heart">❤️‍🩹</span></h1>
     <p>I made you a cute virtual experience of our love</p>
     <button class="primary" onclick="go('password')">Enter our little world ♡</button>
-    <p class="muted" style="margin:18px 0 0;font-size:.8rem">Made with love, just for you.</p>
   </div>
 </section>
 
-<!-- PASSWORD -->
 <section id="password" class="screen center">
   <div class="password-box">
     <div style="font-size:45px">🔐</div>
@@ -841,13 +348,12 @@ footer {
     <h1>Before you enter...</h1>
     <p>What is the date our story began?</p>
     <p class="muted">Hint: The date our story began…</p>
-    <input id="passwordInput" placeholder="Enter the special date" autocomplete="off">
+    <input id="passwordInput" placeholder="Enter the special date">
     <button class="primary" onclick="checkPassword()">Unlock our world ♡</button>
-    <p id="passwordError" class="error"></p>
+    <p class="error" id="passwordError"></p>
   </div>
 </section>
 
-<!-- BEDROOM -->
 <section id="bedroom" class="screen">
   <div class="room-wrap">
     <div class="room-heading">
@@ -857,577 +363,470 @@ footer {
     </div>
 
     <div class="room">
-      <div class="wallpaper"></div>
-      <div class="window">
-        <div class="curtain left"></div>
-        <div class="curtain right"></div>
-      </div>
-      <div class="wall-frame" onclick="openMemory('photo')">
-        <img src="1000325912.jpeg" alt="Our photograph">
+      <div class="wall"></div>
+      <div class="window"><div class="curtain l"></div><div class="curtain r"></div></div>
+      <div class="wallphoto" onclick="openMemory('photo')">
+        <img src="1000325912.jpeg" alt="Our photo">
       </div>
       <div class="desk"></div>
-      <div class="lamp"></div>
       <div class="bed"></div>
       <div class="rug"></div>
       <div class="plant">🪴</div>
 
-      <button class="room-item teddy-item" onclick="openMemory('teddy')" aria-label="Teddy bear">🧸</button>
-      <button class="room-item envelope-item" onclick="openMemory('letter')" aria-label="Open letter">💌</button>
+      <button class="room-object teddy-object" onclick="openMemory('teddy')">🧸</button>
+      <button class="room-object letter-object" onclick="openMemory('letter')">💌</button>
 
-      <img class="room-character one" src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="Bear">
-      <img class="room-character two" src="783C06BE-C774-4C25-B5B8-A9886C30CFC2.png" alt="Teddy">
+      <div class="room-character a" id="bearRoom"></div>
+      <div class="room-character b" id="teddyRoom"></div>
     </div>
 
     <p class="room-hint">Tap the teddy, envelope or framed picture to discover something. ♡</p>
-
     <div class="room-actions">
       <button class="primary" onclick="travelTo('arcade')">Let's visit the arcade →</button>
     </div>
   </div>
 </section>
 
-<!-- ARCADE -->
 <section id="arcade" class="screen">
   <div class="topbar">
-    <button class="soft small" onclick="travelTo('bedroom')">← Bedroom</button>
-    <div class="coin">🪙 <span id="coinCount">0</span> coins</div>
+    <button class="soft" onclick="travelTo('bedroom')">← Bedroom</button>
+    <div class="coins">🪙 <span class="coinCount">0</span> coins</div>
   </div>
-
   <div class="panel" style="text-align:center">
     <div class="eyebrow">Room two · The fun part</div>
     <h1>Our little arcade 🎮</h1>
-    <p>Play a few games, collect coins and unlock a little surprise.</p>
+    <p>Play some games, collect coins and enjoy your little surprises.</p>
   </div>
 
   <div class="arcade-grid">
     <div class="game-card">
-      <div class="emoji">🧸</div>
-      <h2>The Claw Machine</h2>
-      <p>Try to catch a prize. Each prize has a little memory attached.</p>
-      <button class="primary" onclick="showGame('claw')">Play claw machine</button>
+      <div class="emoji">🧸</div><h2>The Claw Machine</h2>
+      <p>Move the claw and catch a prize with a memory attached.</p>
+      <button class="primary" onclick="openGame('claw')">Play claw machine</button>
     </div>
-
     <div class="game-card">
-      <div class="emoji">💗</div>
-      <h2>How well do you know us?</h2>
+      <div class="emoji">💗</div><h2>How well do you know us?</h2>
       <p>Let's see how much you remember about our story.</p>
       <button class="primary" onclick="startQuiz()">Start our quiz</button>
     </div>
-
     <div class="game-card">
-      <div class="emoji">🃏</div>
-      <h2>Memory Match</h2>
+      <div class="emoji">🃏</div><h2>Memory Match</h2>
       <p>Find all the matching pairs.</p>
-      <button class="primary" onclick="startMemoryGame()">Play memory match</button>
+      <button class="primary" onclick="startMemory()">Play memory match</button>
     </div>
   </div>
 
   <div class="panel" style="text-align:center">
     <h2>When you're ready...</h2>
-    <p>You've collected <strong><span id="finalCoins">0</span> coins</strong>.</p>
-    <p class="muted">Your final surprise is waiting.</p>
+    <p>You've collected <strong><span class="coinCount">0</span> coins</strong>.</p>
     <button class="primary" onclick="go('gallery')">Continue to our memories →</button>
   </div>
 </section>
 
-<!-- GALLERY -->
 <section id="gallery" class="screen">
   <div class="topbar">
-    <button class="soft small" onclick="go('arcade')">← Arcade</button>
-    <div class="coin">🪙 <span class="coins">0</span> coins</div>
+    <button class="soft" onclick="go('arcade')">← Arcade</button>
+    <div class="coins">🪙 <span class="coinCount">0</span> coins</div>
   </div>
-
   <div class="panel">
     <div class="eyebrow">A little collection</div>
     <h1>Things I never want to forget ♡</h1>
-    <p>Little moments, but they mean so much to me.</p>
-
     <div class="gallery">
       <div class="gallery-card">
         <img src="1000325912.jpeg" alt="Our couple picture">
         <p><strong>Our beginning 🤭</strong><br>Remember this photo we made at the beginning of our relationship 🤭</p>
       </div>
-
       <div class="gallery-card">
         <img src="97694452-46f1-487b-b0a7-8d50be5d58dd.jpeg" alt="Birthday gift">
         <p><strong>A birthday memory 🎁</strong><br>I won’t forget the gift you bought on my bday. It felt so special to me. And I wish I could sleep on it every night. I love how you are so sweet.</p>
       </div>
-
       <div class="gallery-card">
-        <img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Our anime couple">
+        <img src="CD925C25-9AB9-4C28-B901-BE9AE603890F.png" alt="Anime couple">
         <p><strong>Our little world</strong><br>A tiny anime version of us, kept in one place.</p>
       </div>
     </div>
   </div>
-
-  <div class="panel" style="text-align:center;margin-top:20px">
+  <div class="panel" style="text-align:center">
     <h2>One last thing...</h2>
     <p>There's an award waiting for someone very special.</p>
     <button class="primary" onclick="go('award');celebrate()">Reveal the award ♡</button>
   </div>
 </section>
 
-<!-- AWARD -->
 <section id="award" class="screen center">
   <div class="award-card">
     <div class="eyebrow">A very special announcement</div>
-    <div style="font-size:45px;margin:12px">🏆</div>
+    <div style="font-size:45px">🏆</div>
     <img class="award-photo" src="1000325917.jpeg" alt="Teddy">
     <h1>Congratulations!</h1>
     <h2>Award winning best boyfriend of the year</h2>
     <p>To one year of us being together and way more. I love you so much Teddy.</p>
-
     <div class="dancers">
-      <img src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="Bear dancing">
-      <img src="783C06BE-C774-4C28-B901-BE9AE603890F.png" alt="Teddy dancing">
+      <div id="bearDance"></div>
+      <div id="teddyDance"></div>
     </div>
-
     <p class="muted">Here's to our story, and all the chapters still waiting for us. ♡</p>
     <button class="primary" onclick="celebrate()">Celebrate again 🎉</button>
-    <p style="margin-top:20px;font-size:.8rem;color:#a47c90">Made with love · One year of us</p>
   </div>
 </section>
 
-<!-- TRAVEL TRANSITION -->
 <div id="travel">
   <div class="travel-scene">
     <p class="eyebrow">Moving to our next little adventure...</p>
     <div class="travel-door"></div>
-    <div class="walkers">
-      <img src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="">
-      <img src="783C06BE-C774-4C28-B901-BE9AE603890F.png" alt="">
-    </div>
+    <div class="walkers"><div id="bearWalk"></div><div id="teddyWalk"></div></div>
   </div>
 </div>
 
-<!-- POPUP -->
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-card">
-    <div style="font-size:38px" id="modalEmoji">💗</div>
-    <h2 id="modalTitle">A little memory</h2>
+    <div id="modalEmoji" style="font-size:40px">💗</div>
+    <h2 id="modalTitle"></h2>
     <p id="modalText"></p>
-    <img id="modalImage" class="hidden" style="width:100%;max-height:280px;object-fit:contain;border-radius:15px;margin-bottom:15px" alt="">
+    <img id="modalImage" class="hidden" style="width:100%;max-height:270px;object-fit:contain;border-radius:15px" alt="">
     <button class="primary" onclick="closeModal()">Close ♡</button>
   </div>
 </div>
 
-<!-- GAME POPUP -->
 <div id="gameModal" class="modal">
-  <div class="modal-card" style="width:min(100%,500px)">
-    <button class="soft small" style="float:right" onclick="closeGame()">Close ✕</button>
+  <div class="modal-card">
+    <button class="soft" style="float:right" onclick="closeGame()">Close ✕</button>
     <div style="clear:both"></div>
     <div id="gameContent"></div>
   </div>
 </div>
 
-<footer>Made with love, for Teddy & Bear ♡</footer>
+<footer>Made with love · For Teddy & Bear ♡</footer>
 
 <script>
-/* BASIC NAVIGATION */
+/* FULL BODY SVG CHARACTERS */
+
+function character(type){
+  const bear = type === 'bear';
+  const skin = bear ? '#8d573f' : '#70452f';
+  const hair = bear ? '#211923' : '#211923';
+  const shirt = bear ? '#f0b7cd' : '#25232b';
+  const shorts = bear ? '#9c6685' : '#30303a';
+  const bow = bear ? `
+    <path d="M85 48 Q60 20 68 55 Q72 70 91 57 Q110 70 114 52 Q119 23 94 48Z" fill="#ed9fbe"/>
+    <circle cx="91" cy="52" r="5" fill="#d879a0"/>` : `
+    <path d="M112 108 Q130 120 124 140" stroke="#d5d5e5" stroke-width="3" fill="none"/>`;
+
+  return `
+  <svg class="character" viewBox="0 0 180 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${bear?'Bear':'Teddy'}, full body anime character">
+    <g class="body">
+      <!-- Hair behind head -->
+      <path d="M57 55 Q49 4 93 12 Q142 7 139 60 L132 91 L60 88Z" fill="${hair}"/>
+      <!-- Legs -->
+      <path d="M72 190 L69 247 Q68 264 80 265 L90 265 L93 200Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
+      <path d="M102 194 L105 248 Q105 264 117 264 L127 263 L119 194Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
+      <!-- Shoes -->
+      <path d="M68 252 Q54 257 57 269 Q70 277 94 268 L92 260Z" fill="#453441"/>
+      <path d="M105 254 Q97 264 103 272 Q121 279 139 268 L129 257Z" fill="#453441"/>
+      <!-- Body -->
+      <path d="M67 100 Q90 89 116 101 L130 183 Q126 199 91 200 Q60 199 58 183Z" fill="${shirt}" stroke="#69475b" stroke-width="2"/>
+      <!-- Arms -->
+      <path d="M67 108 Q51 112 48 144 L41 173 Q39 184 48 185 Q56 185 59 174 L76 137Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
+      <path d="M116 108 Q132 111 137 143 L145 171 Q148 183 138 186 Q130 185 127 174 L108 137Z" fill="${skin}" stroke="#57362f" stroke-width="2"/>
+      <!-- Neck -->
+      <path d="M82 82 L82 105 Q94 115 106 103 L105 82Z" fill="${skin}"/>
+      <!-- Head -->
+      <ellipse cx="94" cy="57" rx="39" ry="45" fill="${skin}" stroke="#57362f" stroke-width="2"/>
+      <!-- Hair fringe -->
+      <path d="M55 53 Q51 17 88 14 Q128 4 137 45 Q126 33 116 39 Q105 20 93 39 Q79 25 68 53 Q62 65 55 53Z" fill="${hair}"/>
+      <path d="M60 52 Q72 38 84 43 M85 39 Q99 31 108 43 M108 41 Q121 34 131 51" fill="none" stroke="#493044" stroke-width="4" stroke-linecap="round"/>
+      <!-- Ears -->
+      <ellipse cx="55" cy="60" rx="7" ry="11" fill="${skin}"/>
+      <ellipse cx="133" cy="60" rx="7" ry="11" fill="${skin}"/>
+      <!-- Face -->
+      <ellipse cx="80" cy="61" rx="3.3" ry="4.5" class="eye"/>
+      <ellipse cx="108" cy="61" rx="3.3" ry="4.5" class="eye"/>
+      <path d="M89 77 Q95 82 101 76" stroke="#75434b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M69 73 Q77 78 84 73 M105 73 Q113 78 120 73" stroke="#c47d83" stroke-width="3" opacity=".5" fill="none"/>
+      ${bow}
+      <!-- Clothing details -->
+      ${bear ? '<path d="M89 111 L95 124 L101 111" fill="#fff1f5"/><path d="M94 126 L94 167" stroke="#fff1f5" stroke-width="2"/>' : '<path d="M93 111 L96 125 L103 111" fill="#ddd8e5"/><path d="M95 125 L103 150" stroke="#ddd8e5" stroke-width="2"/>'}
+      <path d="M60 181 Q94 193 128 181" stroke="#6b435b" stroke-width="2" fill="none"/>
+      <path d="M70 200 L72 207 M117 200 L116 207" stroke="#6b435b" stroke-width="2"/>
+    </g>
+  </svg>`;
+}
+
+document.getElementById('bearRoom').innerHTML = character('bear');
+document.getElementById('teddyRoom').innerHTML = character('teddy');
+document.getElementById('bearDance').innerHTML = character('bear');
+document.getElementById('teddyDance').innerHTML = character('teddy');
+document.getElementById('bearWalk').innerHTML = character('bear');
+document.getElementById('teddyWalk').innerHTML = character('teddy');
+
+/* NAVIGATION AND COINS */
 
 let coins = 0;
 const earned = new Set();
 
-function go(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   updateCoins();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function updateCoins() {
-  document.getElementById('coinCount').textContent = coins;
-  document.getElementById('finalCoins').textContent = coins;
-  document.querySelectorAll('.coins').forEach(el => el.textContent = coins);
+function updateCoins(){
+  document.querySelectorAll('.coinCount').forEach(el=>el.textContent=coins);
 }
 
-function addCoins(amount, id) {
-  if (earned.has(id)) return;
+function addCoins(amount,id){
+  if(earned.has(id))return;
   earned.add(id);
-  coins += amount;
+  coins+=amount;
   updateCoins();
 }
 
 /* PASSWORD */
 
-function checkPassword() {
-  const value = document.getElementById('passwordInput').value.trim().toLowerCase();
-  const accepted = [
-    '29 december 2025',
-    '29/12/2025',
-    '29-12-2025',
-    '29.12.2025',
-    '29 december'
-  ];
-
-  if (accepted.includes(value)) {
-    document.getElementById('passwordError').textContent = '';
+function checkPassword(){
+  const value=document.getElementById('passwordInput').value.trim().toLowerCase();
+  const accepted=['29 december 2025','29/12/2025','29-12-2025','29.12.2025','29 december'];
+  if(accepted.includes(value)){
+    document.getElementById('passwordError').textContent='';
     go('bedroom');
-  } else {
-    document.getElementById('passwordError').textContent = 'Not quite! Try the date our story began. ♡';
+  }else{
+    document.getElementById('passwordError').textContent='Not quite! Try the date our story began. ♡';
   }
 }
-
-document.getElementById('passwordInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkPassword();
+document.getElementById('passwordInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')checkPassword();
 });
 
-/* BEDROOM MEMORIES */
+/* ROOM MEMORIES */
 
-const memories = {
-  teddy: {
-    emoji:'🧸',
-    title:'Teddy & Bear',
+const memories={
+  teddy:{
+    emoji:'🧸',title:'Teddy & Bear',
     text:'A teddybear. Cute how an object became something so tied to our relationship. Like you say Teddy goes wherever Bear goes they are never apart.'
   },
-  letter: {
-    emoji:'💌',
-    title:'A letter for you',
+  letter:{
+    emoji:'💌',title:'A letter for you',
     text:'One year of us. And I don’t regret whatever day we started dating. Even if we both don’t know it. I love you so much. You mean the whole world to me. And I want to spend eternity proving that love.'
   },
-  photo: {
-    emoji:'📸',
-    title:'Remember this?',
+  photo:{
+    emoji:'📸',title:'Remember this?',
     text:'Remember this photo we made at the beginning of our relationship 🤭',
     image:'1000325912.jpeg'
   }
 };
 
-function openMemory(key) {
-  const item = memories[key];
-  document.getElementById('modalEmoji').textContent = item.emoji;
-  document.getElementById('modalTitle').textContent = item.title;
-  document.getElementById('modalText').textContent = item.text;
-
-  const img = document.getElementById('modalImage');
-  if (item.image) {
-    img.src = item.image;
-    img.classList.remove('hidden');
-  } else {
-    img.classList.add('hidden');
-  }
-
+function openMemory(key){
+  const item=memories[key];
+  document.getElementById('modalEmoji').textContent=item.emoji;
+  document.getElementById('modalTitle').textContent=item.title;
+  document.getElementById('modalText').textContent=item.text;
+  const img=document.getElementById('modalImage');
+  if(item.image){img.src=item.image;img.classList.remove('hidden')}
+  else{img.classList.add('hidden')}
   document.getElementById('modal').classList.add('show');
 }
+function closeModal(){document.getElementById('modal').classList.remove('show')}
 
-function closeModal() {
-  document.getElementById('modal').classList.remove('show');
-}
+/* ROOM TRANSITION */
 
-/* MOVING BETWEEN ROOMS */
-
-function travelTo(destination) {
-  const overlay = document.getElementById('travel');
+function travelTo(destination){
+  const overlay=document.getElementById('travel');
   overlay.classList.add('show');
-
-  setTimeout(() => {
+  setTimeout(()=>{
     go(destination);
     overlay.classList.remove('show');
-  },2200);
+  },2000);
 }
 
 /* GAME WINDOW */
 
-function showGame(name) {
+function openGame(name){
   document.getElementById('gameModal').classList.add('show');
-
-  if (name === 'claw') setupClaw();
+  if(name==='claw')setupClaw();
 }
+function closeGame(){document.getElementById('gameModal').classList.remove('show')}
 
-function closeGame() {
-  document.getElementById('gameModal').classList.remove('show');
-}
+/* CLAW MACHINE */
 
-const prizes = [
-  {
-    emoji:'🧸',
-    title:'A little teddy',
-    message:'A teddybear. Cute how an object became so tied to our relationship. Teddy goes wherever Bear goes. They are never apart.'
-  },
-  {
-    emoji:'💗',
-    title:'A little love',
-    message:'One year of us. I love you so much. You mean the whole world to me.'
-  },
-  {
-    emoji:'🎁',
-    title:'A birthday memory',
-    message:'I won’t forget the gift you bought on my birthday. It felt so special to me.'
-  },
-  {
-    emoji:'💌',
-    title:'A little letter',
-    message:'I want to spend eternity proving that love. Thank you for being part of my story.'
-  }
+const prizes=[
+  {emoji:'🧸',title:'A little teddy',message:'A teddybear. Cute how an object became so tied to our relationship. Teddy goes wherever Bear goes. They are never apart.'},
+  {emoji:'💗',title:'A little love',message:'One year of us. I love you so much. You mean the whole world to me.'},
+  {emoji:'🎁',title:'A birthday memory',message:'I won’t forget the gift you bought on my birthday. It felt so special to me.'},
+  {emoji:'💌',title:'A little letter',message:'I want to spend eternity proving that love. Thank you for being part of my story.'}
 ];
+let clawPosition=1;
+let clawBusy=false;
+let collected=new Set();
 
-let clawPosition = 1;
-let clawBusy = false;
-let collectedPrizes = new Set();
-
-function setupClaw() {
-  document.getElementById('gameContent').innerHTML = `
+function setupClaw(){
+  document.getElementById('gameContent').innerHTML=`
     <div class="eyebrow">Prize machine</div>
     <h2>The Claw Machine 🧸</h2>
     <p>Move the claw above a prize, then press DROP.</p>
     <div class="claw-machine">
-      <div class="machine-top"></div>
-      <div class="machine-rail"></div>
+      <div class="machine-top"></div><div class="machine-rail"></div>
       <div class="claw" id="claw"></div>
       <div class="prize-area">
         ${prizes.map((p,i)=>`<span class="prize" id="prize${i}">${p.emoji}</span>`).join('')}
       </div>
     </div>
-    <div class="machine-controls">
+    <div class="controls">
       <button onclick="moveClaw(-1)">← Left</button>
       <button class="primary" onclick="dropClaw()">DROP ↓</button>
       <button onclick="moveClaw(1)">Right →</button>
     </div>
-    <p class="muted" id="clawMessage">You have ${collectedPrizes.size} of 4 prizes.</p>
-  `;
+    <p class="muted" id="clawMessage">${collected.size} of 4 prizes collected.</p>
+    <div id="prizeMemory"></div>`;
   positionClaw();
 }
-
-function positionClaw() {
-  const claw = document.getElementById('claw');
-  if (claw) claw.style.left = (14 + clawPosition * 24) + '%';
+function positionClaw(){
+  const claw=document.getElementById('claw');
+  if(claw)claw.style.left=(14+clawPosition*24)+'%';
 }
-
-function moveClaw(direction) {
-  if (clawBusy) return;
-  clawPosition = Math.max(0,Math.min(3,clawPosition + direction));
+function moveClaw(direction){
+  if(clawBusy)return;
+  clawPosition=Math.max(0,Math.min(3,clawPosition+direction));
   positionClaw();
 }
-
-function dropClaw() {
-  if (clawBusy) return;
-
-  if (collectedPrizes.has(clawPosition)) {
-    document.getElementById('clawMessage').textContent = 'That prize is already collected. Try another one!';
+function dropClaw(){
+  if(clawBusy)return;
+  if(collected.has(clawPosition)){
+    document.getElementById('clawMessage').textContent='You already caught that prize. Try another!';
     return;
   }
+  clawBusy=true;
+  const selected=clawPosition;
+  const claw=document.getElementById('claw');
+  claw.style.top='225px';
+  document.getElementById('clawMessage').textContent='The claw is reaching for your prize...';
 
-  clawBusy = true;
-  const claw = document.getElementById('claw');
-  const selected = clawPosition;
-  claw.style.top = '225px';
-
-  document.getElementById('clawMessage').textContent = 'The claw is reaching for your prize...';
-
-  setTimeout(() => {
-    const prize = document.getElementById('prize' + selected);
-    prize.classList.add('grabbed');
-    claw.style.top = '45px';
-
-    setTimeout(() => {
-      collectedPrizes.add(selected);
-      clawBusy = false;
-      addCoins(5,'claw-prize-' + selected);
-
-      document.getElementById('clawMessage').textContent =
-        'You caught ' + (collectedPrizes.size) + ' of 4 prizes!';
-
-      document.getElementById('gameContent').insertAdjacentHTML('beforeend',`
-        <div class="panel" style="margin-top:15px">
-          <div style="font-size:35px">${prizes[selected].emoji}</div>
-          <h3>${prizes[selected].title}</h3>
-          <p>${prizes[selected].message}</p>
-          <p class="muted">+5 coins 🪙</p>
-        </div>
-      `);
-    },700);
-  },700);
+  setTimeout(()=>{
+    document.getElementById('prize'+selected).classList.add('grabbed');
+    claw.style.top='45px';
+    setTimeout(()=>{
+      collected.add(selected);
+      clawBusy=false;
+      addCoins(5,'claw-'+selected);
+      const p=prizes[selected];
+      document.getElementById('clawMessage').textContent=collected.size+' of 4 prizes collected.';
+      document.getElementById('prizeMemory').innerHTML=`
+        <div class="panel">
+          <div style="font-size:35px">${p.emoji}</div>
+          <h3>${p.title}</h3><p>${p.message}</p><p>+5 coins 🪙</p>
+        </div>`;
+    },650);
+  },650);
 }
 
 /* QUIZ */
 
-const questions = [
-  {
-    q:'Who said “I love you” first?',
-    answers:['Me','Teddy','We said it together'],
-    correct:0
-  },
-  {
-    q:'Who confessed first?',
-    answers:['Me','Teddy','Nobody remembers'],
-    correct:1
-  },
-  {
-    q:'Why does Teddy love Bear?',
-    answers:['Because she is herself','Because she is kind','All of the above'],
-    any:true
-  },
-  {
-    q:'What does Teddy mean?',
-    answers:['God’s gift','A teddy bear','A nickname'],
-    correct:0
-  }
+const questions=[
+  {q:'Who said I love you first?',answers:['Me','Teddy','We said it together'],correct:0},
+  {q:'Who confessed first?',answers:['Me','Teddy','Nobody remembers'],correct:1},
+  {q:'Why does Teddy love Bear?',answers:['Because she is herself','Because she is kind','All of the above'],any:true},
+  {q:'What does Teddy mean?',answers:['God’s gift','A teddy bear','A nickname'],correct:0}
 ];
+let quizIndex=0;
 
-let quizIndex = 0;
-
-function startQuiz() {
-  quizIndex = 0;
-  showGame('quiz');
+function startQuiz(){
+  quizIndex=0;
+  openGame('quiz');
   renderQuiz();
 }
-
-function renderQuiz() {
-  const content = document.getElementById('gameContent');
-
-  if (quizIndex >= questions.length) {
-    content.innerHTML = `
-      <div style="font-size:45px">💗</div>
-      <h2>Quiz completed!</h2>
-      <p>You made it through all four questions.</p>
-      <p>Well done, Teddy. ♡</p>
-      <button class="primary" onclick="closeGame()">Back to arcade</button>
-    `;
+function renderQuiz(){
+  const content=document.getElementById('gameContent');
+  if(quizIndex>=questions.length){
+    content.innerHTML=`<div style="font-size:45px">💗</div><h2>Quiz completed!</h2><p>You made it through all four questions. Well done, Teddy. ♡</p><button class="primary" onclick="closeGame()">Back to arcade</button>`;
     return;
   }
-
-  const q = questions[quizIndex];
-
-  content.innerHTML = `
-    <div class="eyebrow">Question ${quizIndex+1} of ${questions.length}</div>
+  const q=questions[quizIndex];
+  content.innerHTML=`
+    <div class="eyebrow">Question ${quizIndex+1} of 4</div>
     <h2>How well do you know us?</h2>
     <div class="quiz-question">${q.q}</div>
-    <div class="answer-list">
-      ${q.answers.map((a,i)=>`
-        <button onclick="answerQuiz(${i})">${a}</button>
-      `).join('')}
-    </div>
-    <p id="quizFeedback" class="muted" style="margin-top:15px"></p>
-  `;
+    <div class="answer-list">${q.answers.map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join('')}</div>
+    <p id="quizFeedback" class="muted"></p>`;
 }
-
-function answerQuiz(choice) {
-  const q = questions[quizIndex];
-  const correct = q.any || choice === q.correct;
-
-  if (correct) {
-    addCoins(10,'quiz-' + quizIndex);
-    document.getElementById('quizFeedback').textContent =
-      q.any ? 'Aww. Any answer counts for this one. +10 coins 💗' : 'Correct! +10 coins 🪙';
-  } else {
-    document.getElementById('quizFeedback').textContent =
-      'Not quite! The answer was ' + q.answers[q.correct] + '.';
+function answerQuiz(choice){
+  const q=questions[quizIndex];
+  const correct=q.any||choice===q.correct;
+  if(correct){
+    addCoins(10,'quiz-'+quizIndex);
+    document.getElementById('quizFeedback').textContent=q.any?'Any answer counts for this one! +10 coins 💗':'Correct! +10 coins 🪙';
+  }else{
+    document.getElementById('quizFeedback').textContent='Not quite! The answer was '+q.answers[q.correct]+'.';
   }
-
   document.querySelectorAll('.answer-list button').forEach(b=>b.disabled=true);
-
-  const next = document.createElement('button');
-  next.className = 'primary';
-  next.style.marginTop = '15px';
-  next.textContent = quizIndex === questions.length-1 ? 'Finish quiz' : 'Next question →';
-  next.onclick = () => {
-    quizIndex++;
-    renderQuiz();
-  };
-
+  const next=document.createElement('button');
+  next.className='primary';
+  next.style.marginTop='15px';
+  next.textContent=quizIndex===3?'Finish quiz':'Next question →';
+  next.onclick=()=>{quizIndex++;renderQuiz()};
   document.getElementById('gameContent').appendChild(next);
 }
 
 /* MEMORY MATCH */
 
-const memorySymbols = ['💗','🧸','💌','🌸','🎀','⭐'];
-let memoryCards = [];
-let firstCard = null;
-let lockBoard = false;
-let matchedPairs = 0;
-let memoryTurn = 0;
+const symbols=['💗','🧸','💌','🌸','🎀','⭐'];
+let memoryCards=[],firstCard=null,locked=false,pairs=0,memoryRound=0;
 
-function startMemoryGame() {
-  memoryCards = [...memorySymbols,...memorySymbols]
-    .map((symbol,index)=>({symbol,id:index}))
-    .sort(()=>Math.random()-.5);
-
-  firstCard = null;
-  lockBoard = false;
-  matchedPairs = 0;
-  memoryTurn++;
-
-  showGame('memory');
-  renderMemoryGame();
+function startMemory(){
+  memoryCards=[...symbols,...symbols].sort(()=>Math.random()-.5);
+  firstCard=null;locked=false;pairs=0;memoryRound++;
+  openGame('memory');
+  renderMemory();
 }
-
-function renderMemoryGame() {
-  document.getElementById('gameContent').innerHTML = `
-    <div class="eyebrow">Find the pairs</div>
-    <h2>Memory Match 🃏</h2>
+function renderMemory(){
+  document.getElementById('gameContent').innerHTML=`
+    <div class="eyebrow">Find the pairs</div><h2>Memory Match 🃏</h2>
     <p>Find all six matching pairs.</p>
-    <div class="memory-grid">
-      ${memoryCards.map((card,i)=>`
-        <button class="memory-card" id="memory${i}" onclick="flipMemory(${i})">?</button>
-      `).join('')}
-    </div>
-    <p id="memoryStatus" class="muted">Pairs found: 0 / 6</p>
-  `;
+    <div class="memory-grid">${memoryCards.map((s,i)=>`<button class="memory-card" id="memory${i}" onclick="flipMemory(${i})">?</button>`).join('')}</div>
+    <p id="memoryStatus" class="muted">Pairs found: 0 / 6</p>`;
 }
-
-function flipMemory(index) {
-  if (lockBoard) return;
-
-  const button = document.getElementById('memory' + index);
-  if (button.classList.contains('open') || button.classList.contains('matched')) return;
-
-  button.textContent = memoryCards[index].symbol;
-  button.classList.add('open');
-
-  if (firstCard === null) {
-    firstCard = index;
-    return;
-  }
-
-  const secondCard = index;
-
-  if (memoryCards[firstCard].symbol === memoryCards[secondCard].symbol) {
-    const a = firstCard;
-    firstCard = null;
-
-    document.getElementById('memory' + a).classList.add('matched');
-    button.classList.add('matched');
-
-    matchedPairs++;
-    addCoins(5,'memory-' + memoryTurn + '-' + matchedPairs);
-
-    document.getElementById('memoryStatus').textContent =
-      'Pairs found: ' + matchedPairs + ' / 6 · +5 coins!';
-
-    if (matchedPairs === 6) {
-      addCoins(10,'memory-bonus-' + memoryTurn);
-      document.getElementById('memoryStatus').textContent =
-        'You found every pair! +10 bonus coins. You did it! 💗';
+function flipMemory(i){
+  if(locked)return;
+  const card=document.getElementById('memory'+i);
+  if(card.classList.contains('open')||card.classList.contains('matched'))return;
+  card.textContent=memoryCards[i];
+  card.classList.add('open');
+  if(firstCard===null){firstCard=i;return}
+  const first=firstCard;
+  firstCard=null;
+  if(memoryCards[first]===memoryCards[i]){
+    document.getElementById('memory'+first).classList.add('matched');
+    card.classList.add('matched');
+    pairs++;
+    addCoins(5,'match-'+memoryRound+'-'+pairs);
+    document.getElementById('memoryStatus').textContent='Pairs found: '+pairs+' / 6 · +5 coins!';
+    if(pairs===6){
+      addCoins(10,'matchbonus-'+memoryRound);
+      document.getElementById('memoryStatus').textContent='All pairs found! +10 bonus coins. You did it! 💗';
     }
-  } else {
-    const a = firstCard;
-    firstCard = null;
-    lockBoard = true;
-
-    setTimeout(() => {
-      document.getElementById('memory' + a).textContent = '?';
-      button.textContent = '?';
-      document.getElementById('memory' + a).classList.remove('open');
-      button.classList.remove('open');
-      lockBoard = false;
+  }else{
+    locked=true;
+    setTimeout(()=>{
+      document.getElementById('memory'+first).textContent='?';
+      card.textContent='?';
+      document.getElementById('memory'+first).classList.remove('open');
+      card.classList.remove('open');
+      locked=false;
     },850);
   }
 }
 
 /* CONFETTI */
 
-function celebrate() {
-  const symbols = ['💗','✨','🌸','🎀','⭐','💖'];
-
-  for (let i=0;i<65;i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti';
-    piece.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-    piece.style.left = Math.random()*100 + 'vw';
-    piece.style.animationDelay = Math.random()*1.5 + 's';
-    piece.style.fontSize = (12 + Math.random()*15) + 'px';
+function celebrate(){
+  const symbols=['💗','✨','🌸','🎀','⭐','💖'];
+  for(let i=0;i<65;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti';
+    piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.animationDelay=Math.random()*1.5+'s';
+    piece.style.fontSize=(12+Math.random()*15)+'px';
     document.body.appendChild(piece);
-
     setTimeout(()=>piece.remove(),5000);
   }
 }
