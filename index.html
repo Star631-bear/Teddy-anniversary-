@@ -4,15 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21182c">
+<meta name="theme-color" content="#241b35">
 <title>One Year of Us ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-:root{--night:#21182c;--plum:#38263e;--rose:#bd6f91;--pink:#f2b8cb;--pale:#fff0f4;--gold:#e8c98e;--text:#fff5f7;--muted:#dbc8d8}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root{
+ --night:#241b35;--plum:#392c50;--rose:#c4779e;
+ --pink:#f4bfd5;--pale:#fff0f6;--lav:#c9b9ec;
+ --gold:#edcf98;--text:#fff7fb;--muted:#e0cfe0;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .screen{display:none;min-height:100vh;padding:35px 16px 55px;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .screen.active{display:flex}
@@ -23,60 +29,81 @@ h2{font-size:clamp(25px,5vw,36px);margin:10px 0}
 h3{font-size:22px}
 p{color:var(--muted);line-height:1.75;font-size:14px}
 .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--pink)}
-button{border:1px solid #d58ba8;background:linear-gradient(135deg,#bd6f91,#8e4c75);color:white;border-radius:30px;padding:12px 20px;margin:5px;transition:.2s}
+button{border:1px solid #e3a9c7;background:linear-gradient(135deg,#d58bad,#a66b9d);color:white;border-radius:30px;padding:12px 20px;margin:5px;transition:.2s;box-shadow:0 5px 15px #160d2444}
 button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-button.secondary{background:#382b40;border-color:#8b6685}
+button.secondary{background:linear-gradient(135deg,#514365,#392c50);border-color:#a99acb}
 button.gold{background:linear-gradient(135deg,#d7b77b,#987448);border-color:#f3d99f}
-.panel{background:linear-gradient(145deg,#382a43ed,#271e32f5);border:1px solid #87617e;border-radius:22px;padding:22px;box-shadow:0 15px 45px #09061066}
-input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px;padding:13px;width:min(300px,90%);text-align:center;margin:10px}
+.panel{background:linear-gradient(145deg,#443550ed,#292139f5);border:1px solid #a17a9b;border-radius:22px;padding:22px;box-shadow:0 15px 45px #09061066}
+input{background:#292139;border:1px solid #bd91b4;color:white;border-radius:12px;padding:13px;text-align:center;margin:10px}
+input::placeholder{color:#c8b4c9}
 .small{font-size:10px;letter-spacing:2px;color:var(--pink)}
-.footer{font-size:10px;color:#bba9bb;letter-spacing:2px;margin-top:25px}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5b7d0 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,35px 50px;animation:twinkle 5s infinite alternate}
-@keyframes twinkle{to{opacity:.85}}
+.footer{font-size:10px;color:#c6b2c7;letter-spacing:2px;margin-top:25px}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5b7d0 1px,transparent 1px),radial-gradient(#c9b9ec 1px,transparent 1px);background-size:83px 83px,137px 137px,191px 191px;background-position:0 0,35px 50px,70px 20px;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{to{opacity:.9}}
 .hero{width:min(360px,90%);max-height:330px;object-fit:contain;margin:12px auto;display:block;filter:drop-shadow(0 12px 22px #08050d88)}
-.character{width:min(300px,85%);max-height:300px;object-fit:contain;display:block;margin:8px auto}
 .nav{display:flex;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .hidden{display:none!important}
-.divider{height:1px;background:linear-gradient(90deg,transparent,#9d718e,transparent);margin:18px 0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#b99ac2,transparent);margin:18px 0}
+
+/* PASSWORD */
+.password-row{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap}
+.password-row input{width:min(300px,70%);margin:10px 0}
+.eye-button{width:46px;height:46px;padding:0;margin:0;border-radius:12px;background:#514365;border:1px solid #c49bb9;font-size:19px;box-shadow:none}
+
 /* BEDROOM */
-.room-shell{width:100%;padding:10px;background:linear-gradient(135deg,#6c486b,#3c2b4c);border:5px solid #9b718e;border-radius:25px;box-shadow:0 20px 60px #09051088}
-.bedroom{position:relative;overflow:hidden;width:100%;height:570px;max-height:76vh;min-height:440px;border-radius:15px;background:radial-gradient(ellipse at 50% 20%,#f5d5e2aa,transparent 43%),linear-gradient(#88738e 0%,#9c8297 66%,#9a6e78 66%,#b9878b 100%)}
-.wallpaper{position:absolute;inset:0 0 34% 0;background-image:radial-gradient(#f5d7e2 1px,transparent 1px);background-size:24px 24px;opacity:.25}
-.ceiling-light{position:absolute;top:0;left:50%;width:5px;height:45px;background:#4b354f}
-.ceiling-light:after{content:"";position:absolute;top:38px;left:-29px;width:62px;height:20px;background:#f5d7a7;border-radius:50%;box-shadow:0 0 30px 16px #ffe5a4aa}
-.window{position:absolute;left:7%;top:10%;width:28%;height:33%;background:linear-gradient(#a8c9dc,#f2c9dc);border:10px solid #64475f;box-shadow:inset 0 0 0 4px #f7dce6;border-radius:7px}
-.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#64475f}
-.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#64475f}
-.window-moon{position:absolute;left:16%;top:16%;font-size:32px;filter:drop-shadow(0 0 12px #fff)}
-.curtain{position:absolute;top:7%;height:40%;width:8%;z-index:2;background:repeating-linear-gradient(90deg,#8d5575,#b77996 12px,#945d7d 22px);border-radius:0 0 30px 30px;box-shadow:0 5px 12px #34213a66}
+.room-shell{width:100%;padding:10px;background:linear-gradient(135deg,#84658e,#57436e);border:5px solid #b99bc1;border-radius:25px;box-shadow:0 20px 60px #09051088}
+.bedroom{position:relative;overflow:hidden;width:100%;height:590px;max-height:78vh;min-height:460px;border-radius:15px;background:linear-gradient(#9b8ba9 0%,#b6a0b4 64%,#8b647a 64%,#c08e9b 100%)}
+.wallpaper{position:absolute;inset:0 0 34% 0;background-image:radial-gradient(#ffe8f0 1px,transparent 1px),radial-gradient(#e5d5ff 1px,transparent 1px);background-size:25px 25px,65px 65px;opacity:.35}
+.ceiling-light{position:absolute;top:0;left:50%;width:5px;height:45px;background:#57415e}
+.ceiling-light:after{content:"";position:absolute;top:38px;left:-29px;width:62px;height:20px;background:#fff0c6;border-radius:50%;box-shadow:0 0 30px 18px #ffe5b488}
+.window{position:absolute;left:7%;top:10%;width:28%;height:32%;background:linear-gradient(#9fc5e0,#e7c8e0);border:10px solid #684e70;box-shadow:inset 0 0 0 4px #f7dce6,0 8px 18px #4b345c77;border-radius:7px}
+.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#684e70}
+.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#684e70}
+.window-moon{position:absolute;left:16%;top:16%;font-size:32px;color:#fff3d2;filter:drop-shadow(0 0 12px #fff)}
+.curtain{position:absolute;top:7%;height:39%;width:8%;z-index:2;background:repeating-linear-gradient(90deg,#895777,#c184a1 12px,#945d7d 22px);border-radius:0 0 30px 30px;box-shadow:0 5px 12px #34213a66}
 .curtain.left{left:3%}.curtain.right{left:31%}
-.curtain:after{content:"";position:absolute;bottom:0;left:15%;width:70%;height:12px;border-radius:50%;background:#e6b2c7}
+.curtain:after{content:"";position:absolute;bottom:0;left:15%;width:70%;height:12px;border-radius:50%;background:#f0c4d7}
 .fairy{position:absolute;left:5%;top:4%;width:55%;height:50px;border-top:2px solid #f2d9a1;border-radius:50%;transform:rotate(5deg);filter:drop-shadow(0 0 7px #ffe5a5)}
 .fairy:before{content:"✦　✧　✦　✧　✦　✧　✦";position:absolute;top:-14px;left:8%;color:#ffe6a7;letter-spacing:13px;text-shadow:0 0 12px #ffe6a7}
 .wall-shelf{position:absolute;left:43%;top:18%;width:23%;height:9px;background:#62475c;border-radius:4px;box-shadow:0 5px 8px #3d293f66}
 .wall-shelf:after{content:"📚　🪴　♡";position:absolute;bottom:5px;left:5px;font-size:22px;white-space:nowrap}
-.poster{position:absolute;left:49%;top:5%;width:75px;height:90px;border:6px solid #76536e;background:#f7dce6;display:grid;place-items:center;font-size:27px}
+.poster{position:absolute;left:49%;top:5%;width:75px;height:90px;border:6px solid #76536e;background:linear-gradient(145deg,#fff0f5,#d9c5ed);display:grid;place-items:center;font-size:27px;box-shadow:0 6px 15px #3c284955}
+.poster:after{content:"OUR LITTLE WORLD";position:absolute;bottom:5px;font-size:6px;letter-spacing:1px;color:#805b78}
+.second-poster{position:absolute;left:70%;top:25%;width:48px;height:65px;border:5px solid #76536e;background:#f9e4ed;display:grid;place-items:center;font-size:21px;transform:rotate(5deg)}
 .bed{position:absolute;right:4%;bottom:14%;width:45%;height:38%;border:6px solid #60435e;border-radius:18px 18px 7px 7px;background:linear-gradient(90deg,#b97896,#d89cb0);box-shadow:0 9px 12px #4a304c77}
 .bed:before{content:"";position:absolute;left:4%;top:6%;width:92%;height:35%;background:#fff0e8;border-radius:14px;box-shadow:inset 0 -5px #e7c5cf}
 .bed:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:46%;background:repeating-linear-gradient(90deg,#d28ca7 0 28px,#e7b4c6 28px 57px);border-radius:0 0 9px 9px}
-.pillow{position:absolute;z-index:2;right:27%;bottom:38%;width:17%;height:11%;background:#fff1e9;border-radius:13px}
-.rug{position:absolute;left:23%;bottom:2%;width:55%;height:18%;border-radius:50%;background:repeating-radial-gradient(ellipse,#f1c8d4 0 8px,#d99eb7 9px 12px);border:5px solid #b47b98}
-.desk{position:absolute;left:5%;bottom:17%;width:27%;height:13%;background:linear-gradient(#9a6c69,#68464e);border-radius:6px}
+.pillow{position:absolute;z-index:2;right:27%;bottom:38%;width:17%;height:11%;background:#fff1e9;border-radius:13px;box-shadow:inset 0 -4px #e6c5d7}
+.pillow-two{position:absolute;z-index:2;right:8%;bottom:38%;width:15%;height:11%;background:#e9dafa;border-radius:13px}
+.rug{position:absolute;left:23%;bottom:2%;width:55%;height:18%;border-radius:50%;background:repeating-radial-gradient(ellipse,#f1c8d4 0 8px,#d99eb7 9px 12px);border:5px solid #b47b98;box-shadow:0 5px 15px #533a5666}
+.desk{position:absolute;left:5%;bottom:17%;width:27%;height:13%;background:linear-gradient(#b28a86,#68464e);border-radius:6px;box-shadow:0 8px 12px #49314b66}
 .desk:before{content:"";position:absolute;left:12%;top:100%;width:9px;height:55px;background:#563c49;box-shadow:130px 0 #563c49}
-.desk:after{content:"";position:absolute;left:12%;top:-9px;width:76%;height:10px;background:#c8958e}
-.desk-lamp{position:absolute;left:20%;bottom:30%;font-size:35px}
+.desk:after{content:"";position:absolute;left:12%;top:-9px;width:76%;height:10px;background:#d9aaa0}
+.desk-lamp{position:absolute;left:20%;bottom:30%;font-size:35px;filter:drop-shadow(0 0 10px #fff0a6)}
 .books{position:absolute;left:7%;bottom:31%;font-size:27px}
 .plant{position:absolute;right:5%;bottom:47%;font-size:42px}
-.frame-photo{position:absolute;z-index:4;right:13%;top:5%;width:90px;height:105px;padding:6px;background:#d7b87d;border:5px solid #76536e;box-shadow:0 5px 14px #34213a88;transform:rotate(2deg);cursor:pointer}
+.bedside{position:absolute;right:4%;bottom:13%;width:12%;height:17%;background:#a47786;border:4px solid #684957;border-radius:5px;box-shadow:0 5px 12px #3d293f66}
+.bedside:after{content:"";position:absolute;left:0;top:35%;width:100%;height:5px;background:#e4b2c1}
+.bedside-lamp{position:absolute;right:5%;bottom:32%;font-size:27px;z-index:3}
+.flower-pot{position:absolute;left:37%;bottom:17%;font-size:28px}
+.star-pillow{position:absolute;right:35%;bottom:22%;z-index:4;font-size:24px}
+.wall-clock{position:absolute;left:77%;top:9%;width:45px;height:45px;border-radius:50%;background:#fff0f5;border:5px solid #88678d;color:#76536e;display:grid;place-items:center;font-size:18px}
+.frame-photo{position:absolute;z-index:4;right:13%;top:5%;width:90px;height:105px;padding:6px;background:#e3c68e;border:5px solid #76536e;box-shadow:0 5px 14px #34213a88;transform:rotate(2deg);cursor:pointer}
 .frame-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .frame-caption{position:absolute;bottom:-22px;left:0;width:100%;font-size:8px;color:#fff0f4}
-.bedside{position:absolute;right:4%;bottom:13%;width:12%;height:17%;background:#8c626c;border:4px solid #684957;border-radius:5px}
-.bedside:after{content:"";position:absolute;left:0;top:35%;width:100%;height:5px;background:#d5a0a9}
-.character-spot{position:absolute;z-index:3;left:34%;bottom:5%;width:27%;max-height:65%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 7px 8px #39223e77)}
-.object{position:absolute;z-index:6;border:2px solid #f8d9e6;background:#fff1f4;color:#68405b;width:47px;height:47px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:24px;box-shadow:0 0 0 0 #ffc7df;animation:glow 2s infinite}
+.character-pair{position:absolute;z-index:5;left:28%;bottom:4%;width:38%;height:47%;display:flex;align-items:flex-end;justify-content:center;gap:3%;pointer-events:none}
+.room-character{width:48%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 8px #39223e77);animation:roomWalk 1.15s ease-in-out infinite alternate}
+.room-character.second{animation-delay:.35s}
+@keyframes roomWalk{
+ 0%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-8px) rotate(2deg)}
+ 100%{transform:translateY(0) rotate(-1deg)}
+}
+.object{position:absolute;z-index:7;border:2px solid #f8d9e6;background:linear-gradient(145deg,#fff8fb,#f4cde0);color:#68405b;width:47px;height:47px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:24px;box-shadow:0 0 0 0 #ffc7df;animation:glow 2s infinite}
 .object.bear{right:6%;bottom:5%}.object.letter{left:13%;bottom:26%}
 @keyframes glow{0%,100%{box-shadow:0 0 6px 2px #ffc7df55}50%{box-shadow:0 0 18px 7px #ffc7dfaa}}
 .room-note{font-size:11px;color:#f8dce8;margin:9px}
+
 /* POPUP */
 .popup-backdrop{display:none;position:fixed;inset:0;background:#100b19cc;backdrop-filter:blur(7px);z-index:50;align-items:center;justify-content:center;padding:20px}
 .popup-backdrop.show{display:flex}
@@ -86,21 +113,29 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 .popup img{max-width:100%;max-height:260px;object-fit:contain;border-radius:14px;margin:12px auto}
 .popup-close{position:absolute;right:12px;top:10px;background:#68445f;padding:7px 12px;margin:0}
 .pop-heart{font-size:30px;color:#f7b4cc}
+
 /* HALLWAY */
-.hallway{position:relative;width:min(650px,100%);height:310px;overflow:hidden;border:5px solid #8f6888;border-radius:20px;background:linear-gradient(90deg,#493650,#b08a9d 50%,#493650);box-shadow:inset 0 0 50px #21152b}
-.hallway img{position:absolute;left:30%;bottom:0;width:40%;height:95%;object-fit:contain;animation:hallWalk 3.5s ease-in-out}
-@keyframes hallWalk{0%{transform:translateX(-180px)}100%{transform:translateX(180px)}}
+.hallway{position:relative;width:min(650px,100%);height:310px;overflow:hidden;border:5px solid #b99bc1;border-radius:20px;background:linear-gradient(90deg,#493650,#bba0bd 50%,#493650);box-shadow:inset 0 0 50px #21152b}
+.hallway:before{content:"";position:absolute;inset:12px;border:2px solid #f3d5e5;border-radius:12px;opacity:.5}
+.hallway-pair{position:absolute;bottom:0;left:0;width:100%;height:95%;display:flex;justify-content:center;align-items:flex-end;gap:10px;animation:hallWalk 4s ease-in-out infinite alternate}
+.hallway-pair img{height:95%;width:24%;object-fit:contain;filter:drop-shadow(0 5px 8px #25152f88);animation:hallBounce .45s ease-in-out infinite alternate}
+.hallway-pair img:nth-child(2){animation-delay:.2s}
+@keyframes hallWalk{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+@keyframes hallBounce{to{transform:translateY(-7px) rotate(2deg)}}
+
 /* ARCADE */
 .arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:20px 0;text-align:center}
-.game-card{background:linear-gradient(145deg,#382b43,#251c30);border:1px solid #805c7b;border-radius:20px;padding:18px;box-shadow:0 10px 25px #09061055}
-.game-card h3{margin:6px}.scoreline{color:#ffe0a5;font-weight:bold}
-.machine{background:linear-gradient(135deg,#f5c4d8,#a66c9b);border:8px solid #633d61;border-radius:20px;padding:12px;color:#432b43}
-.machine-window{height:180px;background:linear-gradient(#b8d5e1,#f1c9dc);border:6px solid #704d70;border-radius:12px;position:relative;overflow:hidden}
+.game-card{background:linear-gradient(145deg,#40334e,#282139);border:1px solid #a184a8;border-radius:20px;padding:18px;box-shadow:0 10px 25px #09061055}
+.game-card h3{margin:6px}
+.scoreline{color:#ffe0a5;font-weight:bold}
+.machine{background:linear-gradient(135deg,#f8d0e1,#c2a6dc);border:8px solid #735274;border-radius:20px;padding:12px;color:#432b43;box-shadow:0 8px 20px #2d1b3d66}
+.machine-window{height:180px;background:linear-gradient(#c7e0ed,#f6d2e4);border:6px solid #8a668d;border-radius:12px;position:relative;overflow:hidden}
 .claw-line{position:absolute;top:0;left:46%;width:4px;height:60px;background:#555;transition:left .3s,height .7s}
 .claw-line:after{content:"⌄";position:absolute;top:42px;left:-13px;font-size:28px;color:#444}
 .prize{position:absolute;bottom:8px;left:42%;font-size:40px;transition:all .65s}
 .control-row{display:flex;justify-content:center;flex-wrap:wrap}
-.answer{display:block;width:100%;margin:8px 0;border-radius:12px;background:#4a354e}
+.machine-message{min-height:70px;margin-top:10px;padding:12px;border-radius:12px;background:#fff0f6;color:#704866;font-size:12px;line-height:1.6;border:1px solid #e4b7d0}
+.answer{display:block;width:100%;margin:8px 0;border-radius:12px;background:#514365}
 .game-feedback{min-height:28px;color:#ffdce8;font-size:13px}
 .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:14px auto}
 .memory-tile{height:78px;background:#76516f;border:2px solid #d99ab1;border-radius:12px;font-size:27px;padding:4px}
@@ -109,19 +144,20 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 .piece{border:1px solid #fff8;border-radius:3px;background-image:url('1000325912.jpeg');background-repeat:no-repeat;background-size:300% 300%;min-width:0;min-height:0;cursor:pointer;transition:transform .15s,outline .15s}
 .piece.selected{outline:4px solid #ffe7a1;transform:scale(.94);z-index:2}
 .game-instructions{font-size:12px;color:#cdb9ca}
-.catch-area{height:220px;position:relative;overflow:hidden;background:linear-gradient(#564566,#30253c);border:2px solid #936e91;border-radius:14px}
+.catch-area{height:220px;position:relative;overflow:hidden;background:linear-gradient(#665477,#30253c);border:2px solid #b49bc6;border-radius:14px}
 .catch-heart{position:absolute;top:-30px;font-size:26px;animation:heartFall 3s linear forwards;cursor:pointer}
 @keyframes heartFall{to{top:240px;opacity:.2}}
 .catch-score{font-weight:bold;color:#ffe0a5}
-.vending{background:linear-gradient(145deg,#f4c4d8,#b77ba8);border:8px solid #714b70;border-radius:22px;padding:15px;color:#422c45}
-.vending-window{background:#fff0f5;border:4px solid #895d83;border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vending{background:linear-gradient(145deg,#f4c4d8,#c3a1d6);border:8px solid #806184;border-radius:22px;padding:15px;color:#422c45}
+.vending-window{background:#fff0f5;border:4px solid #a37da3;border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .vend-heart{background:linear-gradient(145deg,#fff,#f6c7dc);color:#874d70;border:2px solid #d18eae;border-radius:16px;min-height:85px;font-size:28px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .vend-heart span{font-size:11px;font-weight:700;letter-spacing:1px}
 .vend-result{min-height:80px;background:#fff0f5;color:#69435f;border-radius:13px;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
 .vend-result strong{display:block;color:#854e70;margin-bottom:5px}
+
 /* GALLERY & AWARD */
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.gallery figure{margin:0;background:#33273b;border:1px solid #805c7b;border-radius:16px;padding:10px}
+.gallery figure{margin:0;background:#382d48;border:1px solid #a184a8;border-radius:16px;padding:10px}
 .gallery img{width:100%;height:220px;object-fit:contain;border-radius:10px}
 .gallery figcaption{font-size:12px;line-height:1.6;color:#e8d6e2;padding:8px}
 .award-stage{position:relative;overflow:hidden;width:min(850px,100%);margin:18px auto;padding:28px 18px;border:2px solid #e5c88e;border-radius:28px;background:radial-gradient(ellipse at center,#604354,#261c31 75%);box-shadow:0 0 0 6px #e5c88e22,0 20px 60px #09061088}
@@ -137,8 +173,9 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:9px;height:15px;animation:confettiFall 4s linear infinite}
 @keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg)}}
+
 /* ANNIVERSARY REVEAL */
-.anniversary-intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,#68435f,#21182c 75%);text-align:center;animation:fadeIn .5s ease both}
+.anniversary-intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,#755477,#241b35 75%);text-align:center;animation:fadeIn .5s ease both}
 .anniversary-intro.hide{display:none}
 .anniversary-words{font-family:'DM Sans',sans-serif;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:1px;font-size:clamp(42px,12vw,100px);color:#ffe5ef;-webkit-text-stroke:2px #bd6f91;text-shadow:3px 4px 0 #9a547c,6px 7px 0 #633d61,0 0 35px #ffc3dd;animation:bubblePop 1s cubic-bezier(.16,1.4,.4,1) both}
 .anniversary-words span{display:block}
@@ -148,15 +185,27 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .award-reveal{animation:awardEnter 1s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes awardEnter{from{opacity:0;transform:translateY(45px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 @media(max-width:600px){
-.bedroom{height:500px;min-height:420px}.character-spot{width:34%;left:31%}
-.frame-photo{width:68px;height:82px;right:12%}.bed{width:48%;right:3%}
-.desk{width:30%}.object{width:41px;height:41px;font-size:21px}
-.award-layout{grid-template-columns:1fr}.award-photo{height:210px}
-.award-stage{padding:35px 12px}.memory-tile{height:68px}
+ .bedroom{height:500px;min-height:420px}
+ .character-pair{width:42%;left:27%;height:42%}
+ .frame-photo{width:68px;height:82px;right:12%}
+ .bed{width:48%;right:3%}
+ .desk{width:30%}
+ .object{width:41px;height:41px;font-size:21px}
+ .award-layout{grid-template-columns:1fr}
+ .award-photo{height:210px}
+ .award-stage{padding:35px 12px}
+ .memory-tile{height:68px}
+ .wall-clock{left:76%}
+ .second-poster{left:72%;top:27%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
+
 <body>
 <div class="stars"></div>
 <div id="confetti" class="confetti"></div>
@@ -171,7 +220,10 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 <div class="panel">
 <div class="small">✦ YOUR SECRET ENTRANCE ✦</div>
 <p>The date our story began…</p>
-<input id="password" type="password" placeholder="Enter the secret date">
+<div class="password-row">
+<input id="password" type="password" placeholder="Enter the secret date" autocomplete="off">
+<button type="button" class="eye-button" id="toggle-password" onclick="togglePassword()" aria-label="Show password">👁</button>
+</div>
 <br><button onclick="unlock()">Unlock our world ♡</button>
 <p id="password-error" class="hidden" style="color:#ffb4ca">Not quite! Try the date again ❤️</p>
 </div>
@@ -198,19 +250,31 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 <p>Look around. Little pieces of our story are waiting for you.</p>
 <div class="room-shell">
 <div class="bedroom">
-<div class="wallpaper"></div><div class="ceiling-light"></div>
+<div class="wallpaper"></div>
+<div class="ceiling-light"></div>
 <div class="fairy"></div>
 <div class="window"><span class="window-moon">☾</span></div>
 <div class="curtain left"></div><div class="curtain right"></div>
-<div class="wall-shelf"></div><div class="poster">♡</div>
+<div class="wall-shelf"></div>
+<div class="poster">♡</div>
+<div class="second-poster">✧</div>
+<div class="wall-clock">♡</div>
 <div class="frame-photo" role="button" tabindex="0" onclick="openMemory('photo')" onkeydown="keyFrame(event)">
 <img src="1000325912.jpeg" alt="Our photograph on the wall">
 <span class="frame-caption">our beginning ♡</span>
 </div>
 <div class="desk"></div><div class="desk-lamp">💡</div><div class="books">📚</div>
-<div class="plant">🪴</div><div class="bed"></div><div class="pillow"></div>
-<div class="bedside"></div><div class="rug"></div>
-<img class="character-spot" src="couple_animation_1.gif" onerror="this.onerror=null;this.src='9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif'" alt="Our anime couple">
+<div class="plant">🪴</div>
+<div class="bed"></div><div class="pillow"></div><div class="pillow-two"></div>
+<div class="bedside"></div><div class="bedside-lamp">🪔</div>
+<div class="rug"></div><div class="flower-pot">🌷</div><div class="star-pillow">⭐</div>
+
+<!-- Separate characters: independent movement -->
+<div class="character-pair">
+<img class="room-character" src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="Bear anime character">
+<img class="room-character second" src="783C06BE-C774-4C25-B5B8-A9886C30CFC2.png" alt="Teddy anime character">
+</div>
+
 <button class="object bear" onclick="objectClick(this,'bear')">🧸</button>
 <button class="object letter" onclick="objectClick(this,'letter')">✉️</button>
 </div>
@@ -229,7 +293,10 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 <div class="eyebrow">ON OUR WAY</div><h1>Come on, Teddy.</h1>
 <p>Let's see what's waiting in the next room.</p>
 <div class="hallway">
-<img src="couple_animation_2.gif" onerror="this.onerror=null;this.src='9939AF9A-3DCD-4B54-A204-43CE8718D56D.gif'" alt="Our characters on the way">
+<div class="hallway-pair">
+<img src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="Bear walking">
+<img src="783C06BE-C774-4C25-B5B8-A9886C30CFC2.png" alt="Teddy walking">
+</div>
 </div>
 <p>♡</p>
 </div>
@@ -247,13 +314,20 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 <div class="game-card">
 <div class="small">GAME 01</div><h3>Claw machine 🧸</h3>
 <div class="machine">
-<div class="machine-window"><div class="claw-line" id="claw"></div><div class="prize" id="prize">🧸</div></div>
+<div class="machine-window">
+<div class="claw-line" id="claw"></div>
+<div class="prize" id="prize">🧸</div>
+</div>
 <p style="color:#432b43">Move the claw, then drop it!</p>
 <div class="control-row">
-<button onclick="moveClaw(-1)">←</button><button onclick="dropClaw()">DROP!</button><button onclick="moveClaw(1)">→</button>
+<button onclick="moveClaw(-1)">←</button>
+<button onclick="dropClaw()">DROP!</button>
+<button onclick="moveClaw(1)">→</button>
 </div>
+<div class="machine-message" id="claw-message">A little surprise is waiting inside. Catch the prize to reveal your message. 💗</div>
 </div>
 <p id="claw-feedback" class="game-feedback">Try to catch your birthday surprise.</p>
+<button class="secondary" onclick="resetClaw()">Play again</button>
 </div>
 
 <div class="game-card">
@@ -296,7 +370,6 @@ input{background:#241b30;border:1px solid #9d6c8b;color:white;border-radius:12px
 <button onclick="startCatch()">Start game</button>
 </div>
 
-<!-- LOVE NOTES VENDING MACHINE -->
 <div class="game-card">
 <div class="small">SPECIAL MACHINE ✦</div>
 <h3>Love Notes Vending Machine 💗</h3>
@@ -401,15 +474,34 @@ function show(id){
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='final')startFinalSequence();
 }
-function transitionTo(id){show('hallway');setTimeout(()=>show(id),3500)}
+function transitionTo(id){
+ show('hallway');
+ setTimeout(()=>{if(document.getElementById('hallway').classList.contains('active'))show(id)},3500);
+}
+
+/* PASSWORD: ORIGINAL DATE, WITH SHOW/HIDE */
+function togglePassword(){
+ const field=document.getElementById('password');
+ const button=document.getElementById('toggle-password');
+ const showing=field.type==='password';
+ field.type=showing?'text':'password';
+ button.textContent=showing?'🙈':'👁';
+ button.setAttribute('aria-label',showing?'Hide password':'Show password');
+}
 function unlock(){
  const value=document.getElementById('password').value.trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ');
  if(value==='29 december 2025'){
-  document.getElementById('password-error').classList.add('hidden');show('intro');
- }else document.getElementById('password-error').classList.remove('hidden');
+  document.getElementById('password-error').classList.add('hidden');
+  show('intro');
+ }else{
+  document.getElementById('password-error').classList.remove('hidden');
+ }
 }
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-function addPoints(n){score+=n;document.getElementById('score').textContent=score}
+function addPoints(n){
+ score+=n;
+ document.getElementById('score').textContent=score;
+}
 
 /* MEMORY POPUPS */
 const memories={
@@ -436,7 +528,7 @@ function backdropClose(e){if(e.target.id==='popup-backdrop')closePopup()}
 function keyFrame(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openMemory('photo')}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup()});
 
-/* LOVE NOTES VENDING MACHINE */
+/* LOVE NOTES */
 const loveNotes=[
  {title:'Your smile 💗',text:'I love your smile. Seeing it, even if I don’t get to see it often, makes me wish I could see it every day. ’Cause it heals every bit of me. 🤧'},
  {title:'Your eyes ✨',text:'I love your eyes, especially when they twinkle with joy. Even when I’m seeing them through a phone screen, they still promise forever.'},
@@ -449,7 +541,7 @@ function loveNote(index){
  addPoints(1);
 }
 
-/* CLAW MACHINE */
+/* CLAW MACHINE: THE PRIZE REVEALS A LOVE MESSAGE */
 let clawX=46,clawBusy=false,clawWon=false;
 function moveClaw(dir){
  if(clawBusy||clawWon)return;
@@ -459,16 +551,37 @@ function moveClaw(dir){
 function dropClaw(){
  if(clawBusy||clawWon)return;
  clawBusy=true;
- const claw=document.getElementById('claw'),prize=document.getElementById('prize'),feedback=document.getElementById('claw-feedback');
- feedback.textContent='The claw is reaching down…';claw.style.height='140px';
+ const claw=document.getElementById('claw');
+ const prize=document.getElementById('prize');
+ const feedback=document.getElementById('claw-feedback');
+ const message=document.getElementById('claw-message');
+ feedback.textContent='The claw is reaching down…';
+ claw.style.height='140px';
  setTimeout(()=>{
-  claw.style.height='60px';prize.style.left=Math.max(8,Math.min(78,clawX-5))+'%';prize.style.bottom='105px';
+  claw.style.height='60px';
+  prize.style.left=Math.max(8,Math.min(78,clawX-5))+'%';
+  prize.style.bottom='105px';
   feedback.textContent='It caught something! 🎉';
   setTimeout(()=>{
-   prize.textContent='🎁';prize.style.bottom='145px';
-   feedback.textContent='You won a birthday memory! +10 points';addPoints(10);clawWon=true;clawBusy=false;
+   prize.textContent='💌';
+   prize.style.bottom='145px';
+   const note=loveNotes[Math.floor(Math.random()*loveNotes.length)];
+   message.innerHTML='<strong>'+note.title+'</strong><br>'+note.text;
+   feedback.textContent='You won a little love note! +10 points 💗';
+   addPoints(10);
+   clawWon=true;
+   clawBusy=false;
   },650);
  },850);
+}
+function resetClaw(){
+ clawX=46;clawBusy=false;clawWon=false;
+ document.getElementById('claw').style.left='46%';
+ document.getElementById('claw').style.height='60px';
+ const prize=document.getElementById('prize');
+ prize.textContent='🧸';prize.style.left='42%';prize.style.bottom='8px';
+ document.getElementById('claw-feedback').textContent='Try to catch your birthday surprise.';
+ document.getElementById('claw-message').textContent='A little surprise is waiting inside. Catch the prize to reveal your message. 💗';
 }
 
 /* COUPLE QUIZ */
@@ -485,7 +598,9 @@ function renderQuiz(){
  document.getElementById('quiz-feedback').textContent='';
  const box=document.getElementById('answers');box.innerHTML='';
  q.a.forEach((answer,i)=>{
-  const b=document.createElement('button');b.className='answer';b.textContent=answer;b.onclick=()=>answerQuiz(i);box.appendChild(b);
+  const b=document.createElement('button');
+  b.className='answer';b.textContent=answer;b.onclick=()=>answerQuiz(i);
+  box.appendChild(b);
  });
 }
 function answerQuiz(i){
@@ -493,7 +608,8 @@ function answerQuiz(i){
  const q=questions[qi],correct=q.correct===-1||i===q.correct;
  document.getElementById('quiz-feedback').textContent=(correct?'Correct! ✨ ':'Not quite! ')+q.why;
  if(correct)addPoints(5);
- const b=document.createElement('button');b.textContent=qi===questions.length-1?'Play again':'Next question →';
+ const b=document.createElement('button');
+ b.textContent=qi===questions.length-1?'Play again':'Next question →';
  b.onclick=()=>{qi=(qi+1)%questions.length;renderQuiz()};
  document.getElementById('answers').appendChild(b);
 }
@@ -504,10 +620,14 @@ let firstCard=null,matchLocked=false,matches=0;
 function startMatch(){
  firstCard=null;matchLocked=false;matches=0;
  const symbols=['🧸','💌','💗','🧸','💌','💗'];
- for(let i=symbols.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[symbols[i],symbols[j]]=[symbols[j],symbols[i]]}
+ for(let i=symbols.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [symbols[i],symbols[j]]=[symbols[j],symbols[i]];
+ }
  const grid=document.getElementById('cards');grid.innerHTML='';
  symbols.forEach(symbol=>{
-  const b=document.createElement('button');b.className='memory-tile';b.textContent='?';b.dataset.symbol=symbol;
+  const b=document.createElement('button');
+  b.className='memory-tile';b.textContent='?';b.dataset.symbol=symbol;
   b.onclick=()=>flipCard(b);grid.appendChild(b);
  });
  document.getElementById('match-status').textContent='Find all three pairs!';
@@ -531,7 +651,10 @@ let puzzleOrder=[],puzzleSelected=null,puzzleSolved=false;
 function newPuzzle(){
  puzzleOrder=[0,1,2,3,4,5,6,7,8];
  do{
-  for(let i=8;i>0;i--){const j=Math.floor(Math.random()*(i+1));[puzzleOrder[i],puzzleOrder[j]]=[puzzleOrder[j],puzzleOrder[i]]}
+  for(let i=8;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [puzzleOrder[i],puzzleOrder[j]]=[puzzleOrder[j],puzzleOrder[i]];
+  }
  }while(puzzleOrder.every((v,i)=>v===i));
  puzzleSelected=null;puzzleSolved=false;drawPuzzle();
  document.getElementById('puzzle-status').textContent='Tap one piece, then another, to swap them.';
@@ -539,7 +662,8 @@ function newPuzzle(){
 function drawPuzzle(){
  const board=document.getElementById('puzzle');board.innerHTML='';
  puzzleOrder.forEach((correctIndex,slot)=>{
-  const piece=document.createElement('button');piece.className='piece';piece.setAttribute('aria-label','Puzzle piece '+(slot+1));
+  const piece=document.createElement('button');
+  piece.className='piece';piece.setAttribute('aria-label','Puzzle piece '+(slot+1));
   const row=Math.floor(correctIndex/3),col=correctIndex%3;
   piece.style.backgroundPosition=(col*50)+'% '+(row*50)+'%';
   if(puzzleSelected===slot)piece.classList.add('selected');
@@ -550,10 +674,13 @@ function selectPiece(slot){
  if(puzzleSolved)return;
  if(puzzleSelected===null){puzzleSelected=slot;drawPuzzle();return}
  if(puzzleSelected===slot){puzzleSelected=null;drawPuzzle();return}
- const a=puzzleSelected,b=slot;[puzzleOrder[a],puzzleOrder[b]]=[puzzleOrder[b],puzzleOrder[a]];
+ const a=puzzleSelected,b=slot;
+ [puzzleOrder[a],puzzleOrder[b]]=[puzzleOrder[b],puzzleOrder[a]];
  puzzleSelected=null;drawPuzzle();
  if(puzzleOrder.every((v,i)=>v===i)){
-  puzzleSolved=true;document.getElementById('puzzle-status').textContent='You put the memory back together! +15 points. ❤️';addPoints(15);
+  puzzleSolved=true;
+  document.getElementById('puzzle-status').textContent='You put the memory back together! +15 points. ❤️';
+  addPoints(15);
  }else document.getElementById('puzzle-status').textContent='Good try! Keep putting the pieces together.';
 }
 newPuzzle();
@@ -569,8 +696,12 @@ const words=[
 let wordIndex=0;
 function shuffleWord(w){
  let s=w.split('');
- for(let i=s.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}
- if(s.join('')===w)s.reverse();return s.join('');
+ for(let i=s.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [s[i],s[j]]=[s[j],s[i]];
+ }
+ if(s.join('')===w)s.reverse();
+ return s.join('');
 }
 function nextWord(){
  wordIndex=(wordIndex+1)%words.length;
@@ -580,8 +711,10 @@ function nextWord(){
 }
 function checkWord(){
  const answer=document.getElementById('word-answer').value.trim().toUpperCase();
- if(answer===words[wordIndex].word){document.getElementById('word-feedback').textContent='You got it! +5 points ✨';addPoints(5)}
- else document.getElementById('word-feedback').textContent='Not quite. Try again! Hint: '+words[wordIndex].hint;
+ if(answer===words[wordIndex].word){
+  document.getElementById('word-feedback').textContent='You got it! +5 points ✨';
+  addPoints(5);
+ }else document.getElementById('word-feedback').textContent='Not quite. Try again! Hint: '+words[wordIndex].hint;
 }
 document.getElementById('word-answer').addEventListener('keydown',e=>{if(e.key==='Enter')checkWord()});
 nextWord();
@@ -589,17 +722,24 @@ nextWord();
 /* CATCH THE HEARTS */
 let catchTimer=null,catchSpawn=null,caught=0,catchRunning=false;
 function startCatch(){
- clearInterval(catchTimer);clearInterval(catchSpawn);caught=0;catchRunning=true;
+ clearTimeout(catchTimer);clearInterval(catchSpawn);
+ caught=0;catchRunning=true;
  document.getElementById('caught').textContent='0';
  document.getElementById('catch-status').textContent='Go go go! 💗';
  const area=document.getElementById('catch-area');area.innerHTML='';
  catchSpawn=setInterval(()=>{
   if(!catchRunning)return;
-  const heart=document.createElement('button');heart.className='catch-heart';
+  const heart=document.createElement('button');
+  heart.className='catch-heart';
   heart.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];
-  heart.style.left=Math.floor(Math.random()*85)+'%';heart.style.animationDuration=(2+Math.random()*1.5)+'s';
-  heart.onclick=()=>{if(!catchRunning)return;caught++;document.getElementById('caught').textContent=caught;heart.remove()};
-  area.appendChild(heart);setTimeout(()=>heart.remove(),3800);
+  heart.style.left=Math.floor(Math.random()*85)+'%';
+  heart.style.animationDuration=(2+Math.random()*1.5)+'s';
+  heart.onclick=()=>{
+   if(!catchRunning)return;
+   caught++;document.getElementById('caught').textContent=caught;heart.remove();
+  };
+  area.appendChild(heart);
+  setTimeout(()=>heart.remove(),3800);
  },550);
  catchTimer=setTimeout(()=>{
   catchRunning=false;clearInterval(catchSpawn);addPoints(caught);
@@ -609,13 +749,17 @@ function startCatch(){
 
 /* CONFETTI */
 function makeConfetti(){
- if(finalConfettiMade)return;finalConfettiMade=true;
+ if(finalConfettiMade)return;
+ finalConfettiMade=true;
  const box=document.getElementById('confetti');
  for(let i=0;i<95;i++){
-  const p=document.createElement('i');p.style.left=Math.random()*100+'%';
-  p.style.animationDelay=Math.random()*3+'s';p.style.animationDuration=(2.5+Math.random()*3)+'s';
+  const p=document.createElement('i');
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*3+'s';
+  p.style.animationDuration=(2.5+Math.random()*3)+'s';
   p.style.background=['#f6a8c5','#ffe4a8','#c7b5ed','#fff','#d99ab7'][i%5];
-  p.style.transform='rotate('+Math.random()*180+'deg)';box.appendChild(p);
+  p.style.transform='rotate('+Math.random()*180+'deg)';
+  box.appendChild(p);
  }
 }
 
