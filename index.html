@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#241b35">
 <title>One Year of Us ♡</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
@@ -63,7 +63,7 @@ input::placeholder{color:#c8b4c9}
 .curtain{position:absolute;top:7%;height:39%;width:8%;z-index:2;background:repeating-linear-gradient(90deg,#895777,#c184a1 12px,#945d7d 22px);border-radius:0 0 30px 30px;box-shadow:0 5px 12px #34213a66}
 .curtain.left{left:3%}.curtain.right{left:31%}
 .curtain:after{content:"";position:absolute;bottom:0;left:15%;width:70%;height:12px;border-radius:50%;background:#f0c4d7}
-.fairy{position:absolute;left:5%;top:4%;width:55%;height:50px;border-top:2px solid #f2d9a1;border-radius:50%;transform:rotate(5deg);filter:drop-shadow(0 0 7px #ffe5a5}
+.fairy{position:absolute;left:5%;top:4%;width:55%;height:50px;border-top:2px solid #f2d9a1;border-radius:50%;transform:rotate(5deg);filter:drop-shadow(0 0 7px #ffe5a5)}
 .fairy:before{content:"✦　✧　✦　✧　✦　✧　✦";position:absolute;top:-14px;left:8%;color:#ffe6a7;letter-spacing:13px;text-shadow:0 0 12px #ffe6a7}
 .wall-shelf{position:absolute;left:43%;top:18%;width:23%;height:9px;background:#62475c;border-radius:4px;box-shadow:0 5px 8px #3d293f66}
 .wall-shelf:after{content:"📚　🪴　♡";position:absolute;bottom:5px;left:5px;font-size:22px;white-space:nowrap}
@@ -87,29 +87,18 @@ input::placeholder{color:#c8b4c9}
 .bedside-lamp{position:absolute;right:5%;bottom:32%;font-size:27px;z-index:3}
 .flower-pot{position:absolute;left:37%;bottom:17%;font-size:28px}
 .star-pillow{position:absolute;right:35%;bottom:22%;z-index:4;font-size:24px}
-
-/* EXTRA BEDROOM DECORATIONS */
-.wall-trim{position:absolute;inset:12px;border:2px solid #f6dce8;border-radius:9px;opacity:.45;pointer-events:none}
-.wall-garland{position:absolute;left:38%;top:7%;width:54%;height:55px;border-top:2px solid #f6d6a3;border-radius:50%;transform:rotate(4deg)}
-.wall-garland:after{content:"♡　✦　♡　✧　♡　✦　♡";position:absolute;top:-15px;left:5%;color:#ffe9b6;font-size:17px;letter-spacing:5px;text-shadow:0 0 12px #ffe9b6}
-.photo-string{position:absolute;left:39%;top:33%;width:35%;height:55px;border-top:2px solid #f5d9a6;transform:rotate(-5deg)}
-.photo-string:before{content:"🖼️　♡　🖼️";position:absolute;top:-19px;left:8%;font-size:23px;white-space:nowrap;filter:drop-shadow(0 3px 3px #4b345c66)}
-.wall-art{position:absolute;left:71%;top:8%;width:55px;height:73px;background:linear-gradient(145deg,#fff0f5,#e7d4f5);border:5px solid #805d79;display:grid;place-items:center;font-size:25px;transform:rotate(-6deg);box-shadow:0 5px 12px #3d293f66}
-.wall-art:after{content:"TOGETHER";position:absolute;bottom:3px;color:#805d79;font-size:6px;letter-spacing:1px}
-.floor-plant{position:absolute;left:2%;bottom:7%;font-size:48px;z-index:3;filter:drop-shadow(0 5px 5px #3b293c66)}
-.beanbag{position:absolute;left:34%;bottom:8%;width:16%;height:13%;border-radius:50% 50% 35% 35%;background:linear-gradient(145deg,#d7b9e8,#967ba9);border:3px solid #765b85;box-shadow:inset -8px -5px 0 #80658f55,0 6px 10px #49314b66;transform:rotate(-8deg)}
-.beanbag:after{content:"♡";position:absolute;left:40%;top:22%;color:#fff0f6;font-size:20px}
-.bedside-decor{position:absolute;right:5%;bottom:30%;z-index:4;font-size:19px}
-.desk-decor{position:absolute;left:16%;bottom:31%;z-index:4;font-size:18px}
-.wall-stars{position:absolute;left:39%;top:12%;color:#fff0c8;font-size:19px;letter-spacing:8px;text-shadow:0 0 10px #ffe6a7}
-
+.wall-clock{position:absolute;left:77%;top:9%;width:45px;height:45px;border-radius:50%;background:#fff0f5;border:5px solid #88678d;color:#76536e;display:grid;place-items:center;font-size:18px}
 .frame-photo{position:absolute;z-index:4;right:13%;top:5%;width:90px;height:105px;padding:6px;background:#e3c68e;border:5px solid #76536e;box-shadow:0 5px 14px #34213a88;transform:rotate(2deg);cursor:pointer}
 .frame-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .frame-caption{position:absolute;bottom:-22px;left:0;width:100%;font-size:8px;color:#fff0f4}
 .character-pair{position:absolute;z-index:5;left:28%;bottom:4%;width:38%;height:47%;display:flex;align-items:flex-end;justify-content:center;gap:3%;pointer-events:none}
 .room-character{width:48%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 8px #39223e77);animation:roomWalk 1.15s ease-in-out infinite alternate}
 .room-character.second{animation-delay:.35s}
-@keyframes roomWalk{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-1deg)}}
+@keyframes roomWalk{
+ 0%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-8px) rotate(2deg)}
+ 100%{transform:translateY(0) rotate(-1deg)}
+}
 .object{position:absolute;z-index:7;border:2px solid #f8d9e6;background:linear-gradient(145deg,#fff8fb,#f4cde0);color:#68405b;width:47px;height:47px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:24px;box-shadow:0 0 0 0 #ffc7df;animation:glow 2s infinite}
 .object.bear{right:6%;bottom:5%}.object.letter{left:13%;bottom:26%}
 @keyframes glow{0%,100%{box-shadow:0 0 6px 2px #ffc7df55}50%{box-shadow:0 0 18px 7px #ffc7dfaa}}
@@ -210,8 +199,6 @@ input::placeholder{color:#c8b4c9}
  .memory-tile{height:68px}
  .wall-clock{left:76%}
  .second-poster{left:72%;top:27%}
- .wall-art{left:75%;width:43px;height:60px}
- .beanbag{left:34%;width:17%}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
@@ -264,11 +251,6 @@ input::placeholder{color:#c8b4c9}
 <div class="room-shell">
 <div class="bedroom">
 <div class="wallpaper"></div>
-<div class="wall-trim"></div>
-<div class="wall-garland"></div>
-<div class="photo-string"></div>
-<div class="wall-art">🌷</div>
-<div class="wall-stars">✦　✧　✦</div>
 <div class="ceiling-light"></div>
 <div class="fairy"></div>
 <div class="window"><span class="window-moon">☾</span></div>
@@ -281,23 +263,13 @@ input::placeholder{color:#c8b4c9}
 <img src="1000325912.jpeg" alt="Our photograph on the wall">
 <span class="frame-caption">our beginning ♡</span>
 </div>
-<div class="desk"></div>
-<div class="desk-lamp">💡</div>
-<div class="books">📚</div>
-<div class="desk-decor">☕</div>
+<div class="desk"></div><div class="desk-lamp">💡</div><div class="books">📚</div>
 <div class="plant">🪴</div>
-<div class="bed"></div>
-<div class="pillow"></div>
-<div class="pillow-two"></div>
-<div class="bedside"></div>
-<div class="bedside-lamp">🪔</div>
-<div class="bedside-decor">📖</div>
-<div class="floor-plant">🪴</div>
-<div class="beanbag"></div>
-<div class="rug"></div>
-<div class="flower-pot">🌷</div>
-<div class="star-pillow">⭐</div>
+<div class="bed"></div><div class="pillow"></div><div class="pillow-two"></div>
+<div class="bedside"></div><div class="bedside-lamp">🪔</div>
+<div class="rug"></div><div class="flower-pot">🌷</div><div class="star-pillow">⭐</div>
 
+<!-- Separate characters: independent movement -->
 <div class="character-pair">
 <img class="room-character" src="8643B102-3CFB-47CF-B225-2648837EAD09.png" alt="Bear anime character">
 <img class="room-character second" src="783C06BE-C774-4C25-B5B8-A9886C30CFC2.png" alt="Teddy anime character">
@@ -318,8 +290,7 @@ input::placeholder{color:#c8b4c9}
 <!-- HALLWAY -->
 <section id="hallway" class="screen">
 <div class="content">
-<div class="eyebrow">ON OUR WAY</div>
-<h1>Come on, Teddy.</h1>
+<div class="eyebrow">ON OUR WAY</div><h1>Come on, Teddy.</h1>
 <p>Let's see what's waiting in the next room.</p>
 <div class="hallway">
 <div class="hallway-pair">
@@ -508,7 +479,7 @@ function transitionTo(id){
  setTimeout(()=>{if(document.getElementById('hallway').classList.contains('active'))show(id)},3500);
 }
 
-/* PASSWORD */
+/* PASSWORD: ORIGINAL DATE, WITH SHOW/HIDE */
 function togglePassword(){
  const field=document.getElementById('password');
  const button=document.getElementById('toggle-password');
@@ -527,7 +498,6 @@ function unlock(){
  }
 }
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-
 function addPoints(n){
  score+=n;
  document.getElementById('score').textContent=score;
@@ -571,7 +541,7 @@ function loveNote(index){
  addPoints(1);
 }
 
-/* CLAW MACHINE */
+/* CLAW MACHINE: THE PRIZE REVEALS A LOVE MESSAGE */
 let clawX=46,clawBusy=false,clawWon=false;
 function moveClaw(dir){
  if(clawBusy||clawWon)return;
@@ -585,25 +555,19 @@ function dropClaw(){
  const prize=document.getElementById('prize');
  const feedback=document.getElementById('claw-feedback');
  const message=document.getElementById('claw-message');
-
  feedback.textContent='The claw is reaching down…';
  claw.style.height='140px';
-
  setTimeout(()=>{
   claw.style.height='60px';
   prize.style.left=Math.max(8,Math.min(78,clawX-5))+'%';
   prize.style.bottom='105px';
   feedback.textContent='It caught something! 🎉';
-
   setTimeout(()=>{
-   prize.textContent='🎁';
+   prize.textContent='💌';
    prize.style.bottom='145px';
-
-   message.innerHTML=
-    '<strong>YOUR LITTLE TREASURE 🎁</strong>'+
-    '<br>You caught a little surprise! Every memory with you is worth keeping, and even the simplest moments become special because they are ours. ❤️';
-
-   feedback.textContent='You won a special memory! +10 points 💗';
+   const note=loveNotes[Math.floor(Math.random()*loveNotes.length)];
+   message.innerHTML='<strong>'+note.title+'</strong><br>'+note.text;
+   feedback.textContent='You won a little love note! +10 points 💗';
    addPoints(10);
    clawWon=true;
    clawBusy=false;
@@ -682,7 +646,7 @@ function flipCard(b){
 }
 startMatch();
 
-/* JIGSAW PUZZLE */
+/* JIGSAW */
 let puzzleOrder=[],puzzleSelected=null,puzzleSolved=false;
 function newPuzzle(){
  puzzleOrder=[0,1,2,3,4,5,6,7,8];
@@ -713,16 +677,11 @@ function selectPiece(slot){
  const a=puzzleSelected,b=slot;
  [puzzleOrder[a],puzzleOrder[b]]=[puzzleOrder[b],puzzleOrder[a]];
  puzzleSelected=null;drawPuzzle();
-
  if(puzzleOrder.every((v,i)=>v===i)){
   puzzleSolved=true;
-  document.getElementById('puzzle-status').innerHTML=
-   'You put us back together! +15 points. ❤️'+
-   '<br><br><strong>Piece by piece, we keep choosing each other. And no matter how many little things we have to figure out, I hope we always keep finding our way back to each other. ❤️‍🩹</strong>';
+  document.getElementById('puzzle-status').textContent='You put the memory back together! +15 points. ❤️';
   addPoints(15);
- }else{
-  document.getElementById('puzzle-status').textContent='Good try! Keep putting the pieces together.';
- }
+ }else document.getElementById('puzzle-status').textContent='Good try! Keep putting the pieces together.';
 }
 newPuzzle();
 
@@ -763,48 +722,28 @@ nextWord();
 /* CATCH THE HEARTS */
 let catchTimer=null,catchSpawn=null,caught=0,catchRunning=false;
 function startCatch(){
- clearTimeout(catchTimer);
- clearInterval(catchSpawn);
-
+ clearTimeout(catchTimer);clearInterval(catchSpawn);
  caught=0;catchRunning=true;
  document.getElementById('caught').textContent='0';
  document.getElementById('catch-status').textContent='Go go go! 💗';
-
- const area=document.getElementById('catch-area');
- area.innerHTML='';
-
+ const area=document.getElementById('catch-area');area.innerHTML='';
  catchSpawn=setInterval(()=>{
   if(!catchRunning)return;
-
   const heart=document.createElement('button');
   heart.className='catch-heart';
   heart.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];
   heart.style.left=Math.floor(Math.random()*85)+'%';
   heart.style.animationDuration=(2+Math.random()*1.5)+'s';
-
   heart.onclick=()=>{
    if(!catchRunning)return;
-   caught++;
-   document.getElementById('caught').textContent=caught;
-   heart.remove();
+   caught++;document.getElementById('caught').textContent=caught;heart.remove();
   };
-
   area.appendChild(heart);
   setTimeout(()=>heart.remove(),3800);
  },550);
-
  catchTimer=setTimeout(()=>{
-  catchRunning=false;
-  clearInterval(catchSpawn);
-
-  document.querySelectorAll('#catch-area .catch-heart')
-   .forEach(heart=>heart.remove());
-
-  addPoints(caught);
-
-  document.getElementById('catch-status').innerHTML=
-   'Time! You caught '+caught+' hearts. +'+caught+' points! 💗'+
-   '<br><br><strong>And just like that, you caught so many hearts… the same way you have held mine with so much care. I hope you always know how safe and loved my heart feels with you. ❤️</strong>';
+  catchRunning=false;clearInterval(catchSpawn);addPoints(caught);
+  document.getElementById('catch-status').textContent='Time! You caught '+caught+' hearts. +'+caught+' points! 💗';
  },15000);
 }
 
@@ -829,13 +768,10 @@ function startFinalSequence(){
  if(finalSequenceStarted)return;
  finalSequenceStarted=true;
  makeConfetti();
-
  const intro=document.getElementById('anniversary-intro');
  const award=document.getElementById('award-content');
-
  award.classList.add('hidden');
  intro.classList.remove('hide');
-
  clearTimeout(anniversaryTimer);
  anniversaryTimer=setTimeout(()=>{
   intro.classList.add('hide');
